@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Syahid — Portfolio &amp; Personal Website</title>
+  <meta name="description" content="Website portfolio dan personal Syahid — Mahasiswa S1 Manajemen yang berfokus pada strategi bisnis, consumer insights, riset kualitatif, dan edukasi.">
+  <meta name="author" content="Syahid">
+  <meta name="theme-color" content="#0B1F3A">
+
+  <!-- Open Graph untuk pratinjau tautan di WhatsApp / LinkedIn -->
+  <meta property="og:title" content="Syahid — Portfolio &amp; Personal Website">
+  <meta property="og:description" content="Undergraduate Management Student | Business Strategy, Consumer Insights &amp; Teaching Enthusiast.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://fauzansaf15-lgtm.github.io/">
+
+  <!-- Favicon SVG bawaan agar tidak muncul error 404 di GitHub Pages -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230B1F3A'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial,sans-serif' font-size='36' font-weight='700' fill='%23FFFFFF'%3ES%3C/text%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root { --navy-950: #071426; --navy-900: #0B1F3A; --navy-800: #122E53; --navy-700: #1B4272; --navy-100: #E6EEF8; --accent: #2563EB; --accent-soft: #3B82F6; --gold: #C89B3C; --bg: #F8FAFC; --surface: #FFFFFF; --text: #0F172A; --muted: #475569; --border: #E2E8F0; --radius: 14px; --shadow-sm: 0 2px 8px rgba(11, 31, 58, 0.06); --shadow-md: 0 10px 30px rgba(11, 31, 58, 0.10); --shadow-lg: 0 20px 50px rgba(7, 20, 38, 0.18); }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background-color: var(--bg); color: var(--text); line-height: 1.65; overflow-x: hidden; }
+    a { color: inherit; text-decoration: none; }
+    .container { width: 100%; max-width: 1140px; margin: 0 auto; padding: 0 24px; }
+
+    /* ========== NAVBAR ========== */
+    .navbar { position: fixed; top: 0; left: 0; right: 0; z-index: 1000; background: rgba(11, 31, 58, 0.92); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid rgba(255, 255, 255, 0.08); transition: background 0.25s ease, box-shadow 0.25s ease; }
+    .navbar.scrolled { background: rgba(7, 20, 38, 0.97); box-shadow: 0 4px 20px rgba(7, 20, 38, 0.25); }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 70px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.1rem; color: #FFFFFF; letter-spacing: -0.02em; }
+    .brand-badge { width: 34px; height: 34px; border-radius: 9px; background: linear-gradient(135deg, var(--accent-soft), var(--navy-700)); border: 1px solid rgba(255, 255, 255, 0.22); display: inline-flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.95rem; color: #FFFFFF; }
+    .nav-links { display: flex; align-items: center; gap: 28px; list-style: none; }
+    .nav-links a { font-size: 0.9rem; font-weight: 500; color: rgba(255, 255, 255, 0.8); transition: color 0.2s ease; position: relative; padding: 4px 0; }
+    .nav-links a:hover, .nav-links a.active { color: #FFFFFF; }
+    .nav-links a.active::after { content: ''; position: absolute; left: 0; right: 0; bottom: -2px; height: 2px; border-radius: 99px; background: var(--gold); }
+    .nav-cta { padding: 8px 16px !important; border-radius: 8px; background: var(--accent); color: #FFFFFF !important; font-weight: 600 !important; transition: background 0.2s ease, transform 0.2s ease !important; }
+    .nav-cta:hover { background: #1D4ED8; transform: translateY(-1px); }
+    .nav-cta.active::after { display: none; }
+    .menu-toggle { display: none; background: transparent; border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 8px; padding: 8px; color: #FFFFFF; cursor: pointer; }
+
+    /* ========== HERO ========== */
+    .hero { padding: 132px 0 92px; background: radial-gradient(circle at 82% 22%, rgba(59, 130, 246, 0.22), transparent 42%), radial-gradient(circle at 12% 85%, rgba(200, 155, 60, 0.14), transparent 36%), linear-gradient(155deg, var(--navy-950) 0%, var(--navy-900) 55%, var(--navy-800) 100%); color: #FFFFFF; position: relative; overflow: hidden; }
+    .hero::before { content: ''; position: absolute; inset: 0; background-image: linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px); background-size: 42px 42px; pointer-events: none; }
+    .hero-grid { position: relative; z-index: 1; display: grid; grid-template-columns: 1.25fr 0.85fr; gap: 48px; align-items: center; }
+    .hero-pill { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px; background: rgba(255, 255, 255, 0.09); border: 1px solid rgba(255, 255, 255, 0.18); font-size: 0.82rem; font-weight: 600; color: #E2E8F0; margin-bottom: 20px; }
+    .hero-pill .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--gold); }
+    .hero h1 { font-size: clamp(2.1rem, 4.2vw, 3.25rem); font-weight: 800; line-height: 1.14; letter-spacing: -0.03em; margin-bottom: 14px; }
+    .hero h1 span { color: #93C5FD; }
+    .hero-role { font-size: clamp(1rem, 1.8vw, 1.18rem); font-weight: 600; color: var(--gold); margin-bottom: 18px; line-height: 1.45; }
+    .hero-desc { font-size: 1rem; color: rgba(241, 245, 249, 0.86); max-width: 580px; margin-bottom: 30px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 22px; border-radius: 10px; font-weight: 600; font-size: 0.94rem; font-family: inherit; cursor: pointer; border: none; transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease; }
+    .btn:disabled { opacity: 0.72; cursor: not-allowed; transform: none !important; }
+    .btn-primary { background: var(--accent); color: #FFFFFF; box-shadow: 0 8px 20px rgba(37, 99, 235, 0.35); }
+    .btn-primary:hover { background: #1D4ED8; transform: translateY(-2px); }
+    .btn-outline-light { background: rgba(255, 255, 255, 0.08); color: #FFFFFF; border: 1px solid rgba(255, 255, 255, 0.28); }
+    .btn-outline-light:hover { background: rgba(255, 255, 255, 0.16); transform: translateY(-2px); }
+    .hero-card { background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 20px; padding: 28px; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); box-shadow: var(--shadow-lg); }
+    .avatar-row { display: flex; align-items: center; gap: 14px; margin-bottom: 24px; padding-bottom: 20px; border-bottom: 1px solid rgba(255, 255, 255, 0.12); }
+    .avatar-monogram { width: 56px; height: 56px; border-radius: 14px; background: linear-gradient(135deg, #2563EB, #0EA5E9); display: flex; align-items: center; justify-content: center; font-size: 1.5rem; font-weight: 800; color: #FFFFFF; flex-shrink: 0; overflow: hidden; }
+    .avatar-monogram img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .avatar-meta strong { display: block; font-size: 1.08rem; font-weight: 700; color: #FFFFFF; }
+    .avatar-meta span { font-size: 0.84rem; color: rgba(226, 232, 240, 0.8); }
+    .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .stat-item { background: rgba(7, 20, 38, 0.45); border: 1px solid rgba(255, 255, 255, 0.09); border-radius: 12px; padding: 14px; }
+    .stat-item .val { font-size: 1.35rem; font-weight: 800; color: #FFFFFF; line-height: 1.2; }
+    .stat-item .lbl { font-size: 0.78rem; color: rgba(203, 213, 225, 0.85); margin-top: 4px; }
+
+    /* ========== SECTIONS ========== */
+    section { padding: 84px 0; scroll-margin-top: 70px; }
+    .section-alt { background: #FFFFFF; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .section-header { max-width: 680px; margin-bottom: 42px; }
+    .eyebrow { display: inline-block; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--navy-700); margin-bottom: 8px; }
+    .section-title { font-size: clamp(1.6rem, 2.8vw, 2.1rem); font-weight: 800; color: var(--navy-900); letter-spacing: -0.025em; margin-bottom: 10px; }
+    .section-subtitle { color: var(--muted); font-size: 0.98rem; }
+
+    /* ========== ABOUT ========== */
+    .about-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 36px; align-items: start; }
+    .about-text p { color: #334155; margin-bottom: 16px; font-size: 0.98rem; }
+    .about-text p:last-child { margin-bottom: 0; }
+    .pillar-list { display: flex; flex-direction: column; gap: 14px; }
+    .pillar-card { background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--navy-900); border-radius: 12px; padding: 18px 20px; box-shadow: var(--shadow-sm); }
+    .pillar-card h3 { font-size: 0.98rem; font-weight: 700; color: var(--navy-900); margin-bottom: 4px; }
+    .pillar-card p { font-size: 0.88rem; color: var(--muted); }
+
+    /* ========== TIMELINE / EXPERIENCE ========== */
+    .timeline { position: relative; display: flex; flex-direction: column; gap: 20px; padding-left: 28px; }
+    .timeline::before { content: ''; position: absolute; left: 7px; top: 8px; bottom: 8px; width: 2px; background: #CBD5E1; }
+    .tl-item { position: relative; background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px 24px; transition: border-color 0.2s ease, box-shadow 0.2s ease; }
+    .tl-item:hover { border-color: #93C5FD; box-shadow: var(--shadow-sm); }
+    .tl-item::before { content: ''; position: absolute; left: -28px; top: 26px; width: 14px; height: 14px; border-radius: 50%; background: var(--navy-900); border: 3px solid #FFFFFF; box-shadow: 0 0 0 2px var(--navy-700); }
+    .tl-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 6px; }
+    .tl-role { font-size: 1.05rem; font-weight: 700; color: var(--navy-900); }
+    .tl-badge { font-size: 0.78rem; font-weight: 600; padding: 4px 10px; border-radius: 999px; background: var(--navy-100); color: var(--navy-900); }
+    .tl-org { font-size: 0.9rem; font-weight: 600; color: var(--accent); margin-bottom: 8px; }
+    .tl-desc { font-size: 0.92rem; color: #334155; }
+
+    /* ========== PORTFOLIO ========== */
+    .filter-bar { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 28px; }
+    .filter-btn { padding: 8px 16px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--muted); font-family: inherit; font-size: 0.86rem; font-weight: 600; cursor: pointer; transition: all 0.2s ease; }
+    .filter-btn:hover { border-color: var(--navy-700); color: var(--navy-900); }
+    .filter-btn.active { background: var(--navy-900); border-color: var(--navy-900); color: #FFFFFF; }
+    .project-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    .project-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; display: flex; flex-direction: column; box-shadow: var(--shadow-sm); transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease; }
+    .project-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); border-color: #BFDBFE; }
+    .project-card.hidden { display: none; }
+    .project-cat { display: inline-block; align-self: flex-start; font-size: 0.74rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--navy-700); background: var(--navy-100); padding: 4px 10px; border-radius: 6px; margin-bottom: 14px; }
+    .project-card h3 { font-size: 1.04rem; font-weight: 700; color: var(--navy-900); line-height: 1.38; margin-bottom: 10px; }
+    .project-card p { font-size: 0.89rem; color: var(--muted); margin-bottom: 18px; flex-grow: 1; }
+    .tag-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 18px; }
+    .tag { font-size: 0.74rem; font-weight: 600; padding: 3px 9px; border-radius: 6px; background: #F1F5F9; color: #334155; }
+    .btn-detail { align-self: flex-start; background: transparent; border: none; padding: 0; font-family: inherit; font-size: 0.88rem; font-weight: 700; color: var(--accent); cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: gap 0.2s ease, color 0.2s ease; }
+    .btn-detail:hover { color: var(--navy-900); gap: 10px; }
+
+    /* ========== SKILLS ========== */
+    .skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    .skill-box { background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; }
+    .skill-icon { width: 42px; height: 42px; border-radius: 10px; background: var(--navy-900); color: #FFFFFF; display: flex; align-items: center; justify-content: center; margin-bottom: 16px; }
+    .skill-box h3 { font-size: 1.02rem; font-weight: 700; color: var(--navy-900); margin-bottom: 12px; }
+    .chip-wrap { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip { font-size: 0.82rem; font-weight: 600; padding: 6px 11px; border-radius: 8px; background: #FFFFFF; border: 1px solid var(--border); color: #1E293B; }
+
+    /* ========== CONTACT ========== */
+    .contact-grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 36px; align-items: start; }
+    .contact-info-card { background: linear-gradient(155deg, var(--navy-900), var(--navy-800)); color: #FFFFFF; border-radius: 18px; padding: 32px; box-shadow: var(--shadow-md); }
+    .contact-info-card h3 { font-size: 1.3rem; font-weight: 700; margin-bottom: 12px; }
+    .contact-info-card p { color: rgba(226, 232, 240, 0.88); font-size: 0.94rem; margin-bottom: 24px; }
+    .info-list { display: flex; flex-direction: column; gap: 14px; margin-bottom: 26px; }
+    .info-row { display: flex; align-items: flex-start; gap: 12px; font-size: 0.9rem; color: #E2E8F0; }
+    .info-row svg { flex-shrink: 0; margin-top: 2px; color: var(--gold); }
+    .social-row { display: flex; flex-wrap: wrap; gap: 10px; }
+    .social-link { display: inline-flex; align-items: center; gap: 8px; padding: 9px 14px; border-radius: 9px; background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.18); font-size: 0.85rem; font-weight: 600; color: #FFFFFF; transition: background 0.2s ease; }
+    .social-link:hover { background: rgba(255, 255, 255, 0.2); }
+    .contact-form-card { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 32px; box-shadow: var(--shadow-sm); }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .form-group { margin-bottom: 16px; }
+    .form-group label { display: block; font-size: 0.85rem; font-weight: 600; color: var(--navy-900); margin-bottom: 6px; }
+    .form-group input, .form-group textarea { width: 100%; padding: 11px 14px; border-radius: 9px; border: 1px solid #CBD5E1; background: #F8FAFC; font-family: inherit; font-size: 0.92rem; color: var(--text); transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease; }
+    .form-group input:focus, .form-group textarea:focus { outline: none; background: #FFFFFF; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15); }
+    .form-group textarea { resize: vertical; min-height: 120px; }
+    .hp-field { position: absolute; left: -9999px; opacity: 0; pointer-events: none; }
+    .form-status { margin-top: 14px; padding: 12px 14px; border-radius: 9px; font-size: 0.88rem; font-weight: 500; display: none; }
+    .form-status.success { display: block; background: #ECFDF5; color: #065F46; border: 1px solid #A7F3D0; }
+    .form-status.error { display: block; background: #FEF2F2; color: #991B1B; border: 1px solid #FECACA; }
+
+    /* ========== FOOTER ========== */
+    footer { background: var(--navy-950); color: rgba(226, 232, 240, 0.8); padding: 28px 0; font-size: 0.86rem; }
+    .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
+    .back-top { color: #93C5FD; font-weight: 600; background: none; border: none; cursor: pointer; font-family: inherit; font-size: 0.86rem; }
+    .back-top:hover { text-decoration: underline; }
+
+    /* ========== MODAL ========== */
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(7, 20, 38, 0.7); backdrop-filter: blur(4px); z-index: 2000; display: none; align-items: center; justify-content: center; padding: 20px; }
+    .modal-backdrop.open { display: flex; }
+    .modal-box { background: #FFFFFF; border-radius: 18px; max-width: 640px; width: 100%; max-height: 88vh; overflow-y: auto; padding: 30px; box-shadow: var(--shadow-lg); position: relative; animation: modalIn 0.2s ease; }
+
+    @keyframes modalIn {
+    from { opacity: 0; transform: translateY(12px) scale(0.98); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .modal-close { position: absolute; top: 18px; right: 18px; width: 34px; height: 34px; border-radius: 8px; border: 1px solid var(--border); background: #F8FAFC; color: var(--navy-900); font-size: 1.2rem; line-height: 1; cursor: pointer; }
+    .modal-close:hover { background: #E2E8F0; }
+    .modal-box h3 { font-size: 1.25rem; font-weight: 800; color: var(--navy-900); margin: 10px 36px 12px 0; line-height: 1.35; }
+    .modal-section-label { font-size: 0.76rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--navy-700); margin: 18px 0 6px; }
+    .modal-box p { font-size: 0.94rem; color: #334155; }
+    .modal-list { padding-left: 18px; font-size: 0.92rem; color: #334155; }
+    .modal-list li { margin-bottom: 6px; }
+
+    /* ========== RESPONSIVE ========== */
+
+    @media (max-width: 960px) {
+    .hero-grid, .about-grid, .contact-grid { grid-template-columns: 1fr; }
+    .project-grid, .skills-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 720px) {
+    .menu-toggle { display: inline-flex; }
+    .nav-links { display: none; position: absolute; top: 70px; left: 0; right: 0; background: var(--navy-950); flex-direction: column; align-items: flex-start; padding: 18px 24px 24px; gap: 16px; border-bottom: 1px solid rgba(255, 255, 255, 0.1); }
+    .nav-links.open { display: flex; }
+    .project-grid, .skills-grid, .form-row { grid-template-columns: 1fr; }
+    .hero { padding: 112px 0 68px; }
+    section { padding: 64px 0; }
+    .contact-info-card, .contact-form-card { padding: 24px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#beranda" class="brand" data-scroll="beranda">
+        <span class="brand-badge">S</span>
+        <span>Syahid</span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Buka menu navigasi">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#beranda" data-scroll="beranda" class="active">Beranda</a></li>
+        <li><a href="#tentang" data-scroll="tentang">Tentang</a></li>
+        <li><a href="#pengalaman" data-scroll="pengalaman">Pengalaman</a></li>
+        <li><a href="#portofolio" data-scroll="portofolio">Portofolio</a></li>
+        <li><a href="#keahlian" data-scroll="keahlian">Keahlian</a></li>
+        <li><a href="#kontak" data-scroll="kontak" class="nav-cta">Kontak</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero" id="beranda">
+    <div class="container hero-grid">
+      <div>
+        <div class="hero-pill">
+          <span class="dot"></span>
+          <span>S1 Manajemen &middot; Semester 3</span>
+        </div>
+        <h1>Halo, saya <span>Syahid</span>.</h1>
+        <p class="hero-role">Undergraduate Management Student | Business Strategy, Consumer Insights &amp; Teaching Enthusiast</p>
+        <p class="hero-desc">
+          Menghubungkan kerangka manajemen strategis, riset kualitatif lapangan, dan pengalaman nyata di dunia pendidikan serta layanan untuk memahami perilaku konsumen, dinamika organisasi, dan pengembangan komunitas.
+        </p>
+        <div class="hero-actions">
+          <a href="#portofolio" class="btn btn-primary" data-scroll="portofolio">
+            Lihat Portofolio
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </a>
+          <a href="#kontak" class="btn btn-outline-light" data-scroll="kontak">Hubungi Saya</a>
+          <!-- OPSIONAL: Jika sudah mengunggah cv-syahid.pdf ke repositori GitHub yang sama, hapus tanda komentar di bawah ini -->
+          <!--
+          <a href="./cv-syahid.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-outline-light">
+            Unduh CV (PDF)
+          </a>
+          -->
+        </div>
+      </div>
+
+      <aside class="hero-card" aria-label="Ringkasan Profil">
+        <div class="avatar-row">
+          <!-- OPSIONAL: Jika sudah mengunggah foto-profil.jpg ke repositori GitHub yang sama, ganti huruf S dengan: <img src="./foto-profil.jpg" alt="Foto Profil Syahid"> -->
+          <div class="avatar-monogram">S</div>
+          <div class="avatar-meta">
+            <strong>Syahid</strong>
+            <span>Strategi Bisnis &middot; Riset &middot; Edukasi</span>
+          </div>
+        </div>
+        <div class="stat-grid">
+          <div class="stat-item">
+            <div class="val">2 Thn</div>
+            <div class="lbl">Pengalaman Mengajar</div>
+          </div>
+          <div class="stat-item">
+            <div class="val">2 Riset</div>
+            <div class="lbl">Studi Kualitatif (Target Sinta 3)</div>
+          </div>
+          <div class="stat-item">
+            <div class="val">6+</div>
+            <div class="lbl">Kajian Industri &amp; Perusahaan</div>
+          </div>
+          <div class="stat-item">
+            <div class="val">2029</div>
+            <div class="lbl">Target Lulus &amp; Karier Sektor Publik</div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- TENTANG -->
+  <section id="tentang">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">Profil Singkat</span>
+        <h2 class="section-title">Tentang Saya</h2>
+        <p class="section-subtitle">Perpaduan perspektif akademis manajemen dengan pengalaman praktis di lapangan.</p>
+      </div>
+
+      <div class="about-grid">
+        <div class="about-text">
+          <p>
+            Saya adalah mahasiswa semester 3 Program Studi S1 Manajemen yang mendalami manajemen strategis, perilaku konsumen, manajemen keuangan, serta sistem informasi manajemen. Saya tertarik membedah persoalan bisnis dan organisasi menggunakan pendekatan kualitatif yang membumi&mdash;mulai dari studi kasus UMKM hingga fenomenologi perilaku konsumen.
+          </p>
+          <p>
+            Sebelum dan selama kuliah, saya membangun fondasi kerja lintas peran: dua tahun mengajar di MTs Santri Perbatasan Timur Merauke, pengalaman operasional di bidang <em>direct selling</em> dan <em>housekeeping</em>, mengevaluasi mutu layanan sebagai <em>Mystery Shopper</em>, serta aktif mengelola kemitraan di Zeekend Community.
+          </p>
+          <p>
+            Ke depan, saya menargetkan kelulusan pada 2029 dan berkontribusi di sektor pelayanan publik sebagai Aparatur Sipil Negara (ASN / CPNS) pada kementerian atau lembaga pemerintah pusat.
+          </p>
+        </div>
+
+        <div class="pillar-list">
+          <div class="pillar-card">
+            <h3>Riset Kualitatif &amp; Lapangan</h3>
+            <p>Merancang studi kasus dan fenomenologi dengan panduan wawancara yang ramah dan mudah dipahami informan.</p>
+          </div>
+          <div class="pillar-card">
+            <h3>Analisis Strategis Terstruktur</h3>
+            <p>Mengevaluasi perusahaan dan rantai pasok melalui kerangka SWOT, PESTEL, Porter, Ansoff, VRIO, IE Matrix, dan Value Chain.</p>
+          </div>
+          <div class="pillar-card">
+            <h3>Komunikasi &amp; Pedagogi</h3>
+            <p>Terbiasa menyederhanakan konsep kompleks menjadi materi yang jelas bagi siswa, komunitas pemuda, maupun mitra organisasi.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PENGALAMAN -->
+  <section id="pengalaman" class="section-alt">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">Rekam Jejak</span>
+        <h2 class="section-title">Pengalaman &amp; Peran Aktif</h2>
+        <p class="section-subtitle">Peran organisasi, evaluasi layanan, pendidikan, dan pengalaman operasional lapangan.</p>
+      </div>
+
+      <div class="timeline">
+        <article class="tl-item">
+          <div class="tl-head">
+            <h3 class="tl-role">Staff of Business Partnership</h3>
+            <span class="tl-badge">Aktif</span>
+          </div>
+          <div class="tl-org">Zeekend (Zeekend Community)</div>
+          <p class="tl-desc">
+            Menangani penjajakan kemitraan organisasi dan inisiatif komunitas pemuda, termasuk penyusunan <em>Term of Reference</em> (ToR) dan surat undangan kolaborasi bersama Youth Rangers, serta koordinasi materi visual dan merchandise komunitas.
+          </p>
+        </article>
+
+        <article class="tl-item">
+          <div class="tl-head">
+            <h3 class="tl-role">Mystery Shopper</h3>
+            <span class="tl-badge">Aktif</span>
+          </div>
+          <div class="tl-org">Evaluasi Kualitas Layanan Pelanggan</div>
+          <p class="tl-desc">
+            Melakukan observasi dan penilaian objektif terhadap pengalaman pelanggan, kepatuhan standar pelayanan, serta efektivitas komunikasi staf lini depan di berbagai titik layanan.
+          </p>
+        </article>
+
+        <article class="tl-item">
+          <div class="tl-head">
+            <h3 class="tl-role">Tenaga Pengajar</h3>
+            <span class="tl-badge">2 Tahun</span>
+          </div>
+          <div class="tl-org">MTs Santri Perbatasan Timur Merauke</div>
+          <p class="tl-desc">
+            Mengajar dan mendampingi proses belajar siswa di wilayah perbatasan timur Indonesia. Mengasah kepekaan sosial, manajemen kelas, dan kemampuan menyampaikan materi secara terstruktur dan mudah dipahami.
+          </p>
+        </article>
+
+        <article class="tl-item">
+          <div class="tl-head">
+            <h3 class="tl-role">Direct Selling &amp; Operasional Housekeeping</h3>
+            <span class="tl-badge">Pengalaman Lapangan</span>
+          </div>
+          <div class="tl-org">Penjualan Langsung (3 Bulan) &amp; Operasional Layanan</div>
+          <p class="tl-desc">
+            Terjun langsung dalam interaksi konsumen, pengenalan nilai produk, serta penerapan disiplin standar kebersihan dan efisiensi alur kerja harian.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- PORTOFOLIO -->
+  <section id="portofolio">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">Karya &amp; Kajian</span>
+        <h2 class="section-title">Riset &amp; Portofolio</h2>
+        <p class="section-subtitle">Pilihan proyek riset kualitatif, analisis strategis industri, dan inisiatif komunitas. Klik detail untuk melihat ringkasan metodologi.</p>
+      </div>
+
+      <div class="filter-bar" role="tablist" aria-label="Filter kategori portofolio">
+        <button class="filter-btn active" data-filter="all">Semua</button>
+        <button class="filter-btn" data-filter="riset">Riset Kualitatif</button>
+        <button class="filter-btn" data-filter="strategi">Kajian Strategi &amp; Industri</button>
+        <button class="filter-btn" data-filter="komunitas">Komunitas &amp; Desain</button>
+      </div>
+
+      <div class="project-grid" id="projectGrid">
+        <!-- Project 1 -->
+        <article class="project-card" data-category="riset">
+          <span class="project-cat">Riset Kualitatif &middot; Studi Kasus</span>
+          <h3>Strategi Adaptasi UMKM Sekitar Stasiun Pondok Rajeg</h3>
+          <p>Mengkaji bagaimana UMKM lokal di Cibinong, Kabupaten Bogor merespons reaktivasi layanan KRL Stasiun Pondok Rajeg sejak 2024. Target publikasi jurnal Sinta 3.</p>
+          <div class="tag-row">
+            <span class="tag">Studi Kasus</span>
+            <span class="tag">10 Informan</span>
+            <span class="tag">UMKM</span>
+          </div>
+          <button class="btn-detail" data-project="pondok-rajeg">
+            Lihat Detail <span>&rarr;</span>
+          </button>
+        </article>
+
+        <!-- Project 2 -->
+        <article class="project-card" data-category="riset">
+          <span class="project-cat">Riset Kualitatif &middot; Fenomenologi</span>
+          <h3>Pilihan Konsumen Kafe Jus Modern di Modernland</h3>
+          <p>Studi fenomenologi mengenai alasan konsumen memilih kafe jus modern di tengah dominasi ritel kopi (Jus Antara vs Kopi Kenangan) di Kota Tangerang. Target Sinta 3.</p>
+          <div class="tag-row">
+            <span class="tag">Fenomenologi</span>
+            <span class="tag">12 Informan</span>
+            <span class="tag">Consumer Insights</span>
+          </div>
+          <button class="btn-detail" data-project="modernland-jus">
+            Lihat Detail <span>&rarr;</span>
+          </button>
+        </article>
+
+        <!-- Project 3 -->
+        <article class="project-card" data-category="strategi">
+          <span class="project-cat">Kajian Operasi &amp; Rantai Pasok</span>
+          <h3>Pemetaan Rantai Pasok PT Indolakto (Cicurug 3)</h3>
+          <p>Analisis 11 tahap operasi internal, otomasi STV, kapasitas 4 lini susu (104.000 unit/jam), efisiensi tenaga kerja, serta alur penanganan produk reject secara sirkular.</p>
+          <div class="tag-row">
+            <span class="tag">Supply Chain</span>
+            <span class="tag">Otomasi STV</span>
+            <span class="tag">Ekonomi Sirkular</span>
+          </div>
+          <button class="btn-detail" data-project="indolakto">
+            Lihat Detail <span>&rarr;</span>
+          </button>
+        </article>
+
+        <!-- Project 4 -->
+        <article class="project-card" data-category="strategi">
+          <span class="project-cat">Kajian Operasi &amp; Sistem Informasi</span>
+          <h3>Operasi &amp; SIM PT Amerta Indah Otsuka</h3>
+          <p>Kajian pabrik Cicurug, Sukabumi (Pocari Sweat, ION Water, SOYJOY, Oronamin C, Fibe-Mini), mencakup aseptic filling, blow molding, daur ulang reject, dan pemetaan SIM.</p>
+          <div class="tag-row">
+            <span class="tag">Aseptic Filling</span>
+            <span class="tag">ERP / MES / MIS</span>
+            <span class="tag">Daur Ulang</span>
+          </div>
+          <button class="btn-detail" data-project="otsuka">
+            Lihat Detail <span>&rarr;</span>
+          </button>
+        </article>
+
+        <!-- Project 5 -->
+        <article class="project-card" data-category="strategi">
+          <span class="project-cat">Manajemen Strategis</span>
+          <h3>Kajian Strategis Korporasi &amp; Merek Lokal</h3>
+          <p>Serangkaian analisis strategis perkuliahan atas PT Mayora Indah Tbk (MYOR), Cinema XXI, Priangan TV, dan Kanky Footwear menggunakan kerangka manajemen strategis.</p>
+          <div class="tag-row">
+            <span class="tag">SWOT / PESTEL</span>
+            <span class="tag">VRIO</span>
+            <span class="tag">IE Matrix</span>
+          </div>
+          <button class="btn-detail" data-project="strategi-korporasi">
+            Lihat Detail <span>&rarr;</span>
+          </button>
+        </article>
+
+        <!-- Project 6 -->
+        <article class="project-card" data-category="komunitas">
+          <span class="project-cat">Komunitas &amp; Kemitraan</span>
+          <h3>Program Koalisi Pemuda &amp; Merchandise Zeekend</h3>
+          <p>Penyusunan dokumen ToR dan undangan kolaborasi Youth Rangers serta pengembangan konsep visual merchandise komunitas (tote bag, stiker vinyl A3, pena kustom) via Canva.</p>
+          <div class="tag-row">
+            <span class="tag">Partnership</span>
+            <span class="tag">ToR</span>
+            <span class="tag">Canva</span>
+          </div>
+          <button class="btn-detail" data-project="zeekend-merch">
+            Lihat Detail <span>&rarr;</span>
+          </button>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- KEAHLIAN -->
+  <section id="keahlian" class="section-alt">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">Kompetensi</span>
+        <h2 class="section-title">Keahlian &amp; Kerangka Kerja</h2>
+        <p class="section-subtitle">Perangkat analisis bisnis, metode riset lapangan, serta keterampilan komunikasi dan digital.</p>
+      </div>
+
+      <div class="skills-grid">
+        <div class="skill-box">
+          <div class="skill-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="18" y1="20" x2="18" y2="10"></line>
+              <line x1="12" y1="20" x2="12" y2="4"></line>
+              <line x1="6" y1="20" x2="6" y2="14"></line>
+            </svg>
+          </div>
+          <h3>Strategi &amp; Manajemen</h3>
+          <div class="chip-wrap">
+            <span class="chip">SWOT &amp; PESTEL</span>
+            <span class="chip">Porter&#39;s Generic Strategies</span>
+            <span class="chip">Ansoff Matrix</span>
+            <span class="chip">IFE / EFE &amp; IE Matrix</span>
+            <span class="chip">VRIO</span>
+            <span class="chip">Value Chain</span>
+            <span class="chip">Supply Chain Mapping</span>
+          </div>
+        </div>
+
+        <div class="skill-box">
+          <div class="skill-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+          </div>
+          <h3>Riset &amp; Layanan Konsumen</h3>
+          <div class="chip-wrap">
+            <span class="chip">Riset Kualitatif</span>
+            <span class="chip">Studi Kasus</span>
+            <span class="chip">Fenomenologi</span>
+            <span class="chip">Panduan Wawancara</span>
+            <span class="chip">Consumer Insights</span>
+            <span class="chip">Mystery Shopping</span>
+          </div>
+        </div>
+
+        <div class="skill-box">
+          <div class="skill-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+              <line x1="8" y1="21" x2="16" y2="21"></line>
+              <line x1="12" y1="17" x2="12" y2="21"></line>
+            </svg>
+          </div>
+          <h3>Digital, Desain &amp; Komunikasi</h3>
+          <div class="chip-wrap">
+            <span class="chip">Pengajaran &amp; Edukasi</span>
+            <span class="chip">Penyusunan ToR</span>
+            <span class="chip">Kemitraan Komunitas</span>
+            <span class="chip">Canva Design</span>
+            <span class="chip">Google Apps Script</span>
+            <span class="chip">GitHub Pages</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- KONTAK -->
+  <section id="kontak">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">Mari Terhubung</span>
+        <h2 class="section-title">Kontak &amp; Kolaborasi</h2>
+        <p class="section-subtitle">Terbuka untuk diskusi riset, kolaborasi komunitas pemuda, kajian strategi, maupun peluang profesional lainnya.</p>
+      </div>
+
+      <div class="contact-grid">
+        <div class="contact-info-card">
+          <h3>Punya ide kolaborasi atau pertanyaan?</h3>
+          <p>Kirimkan pesan langsung melalui formulir di samping. Pesan Anda akan diteruskan secara otomatis dan saya akan berupaya membalas secepat mungkin.</p>
+
+          <div class="info-list">
+            <div class="info-row">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                <circle cx="12" cy="10" r="3"></circle>
+              </svg>
+              <span>Jabodetabek, Indonesia</span>
+            </div>
+            <div class="info-row">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+                <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+              </svg>
+              <span>S1 Manajemen (Target Lulus 2029)</span>
+            </div>
+            <div class="info-row">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+                <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+              </svg>
+              <span>Zeekend Community &amp; Mystery Shopper</span>
+            </div>
+          </div>
+
+          <div class="social-row">
+            <a href="https://fauzansaf15-lgtm.github.io" target="_blank" rel="noopener noreferrer" class="social-link">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="2" y1="12" x2="22" y2="12"></line>
+                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+              </svg>
+              GitHub Pages
+            </a>
+            <a href="https://github.com/fauzansaf15-lgtm" target="_blank" rel="noopener noreferrer" class="social-link">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+              </svg>
+              GitHub
+            </a>
+          </div>
+        </div>
+
+        <form class="contact-form-card" id="contactForm" novalidate>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="nama">Nama Lengkap</label>
+              <input type="text" id="nama" name="nama" placeholder="Nama Anda" required maxlength="100">
+            </div>
+            <div class="form-group">
+              <label for="email">Alamat Email</label>
+              <input type="email" id="email" name="email" placeholder="nama@email.com" required maxlength="150">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="subjek">Subjek</label>
+            <input type="text" id="subjek" name="subjek" placeholder="Contoh: Undangan Kolaborasi / Diskusi Riset" maxlength="150">
+          </div>
+
+          <div class="form-group">
+            <label for="pesan">Pesan</label>
+            <textarea id="pesan" name="pesan" placeholder="Tuliskan pesan Anda secara singkat..." required maxlength="3000"></textarea>
+          </div>
+
+          <!-- Honeypot anti-spam -->
+          <div class="hp-field" aria-hidden="true">
+            <label for="website">Kosongkan kolom ini</label>
+            <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+          </div>
+
+          <button type="submit" class="btn btn-primary" id="submitBtn" style="width:100%;">
+            Kirim Pesan
+          </button>
+
+          <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container footer-inner">
+      <span>&copy; 2026 Syahid. Dihosting di GitHub Pages &middot; Backend Google Apps Script.</span>
+      <button type="button" class="back-top" id="backTop">Kembali ke atas &uarr;</button>
+    </div>
+  </footer>
+
+  <!-- MODAL DETAIL PROYEK -->
+  <div class="modal-backdrop" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-box">
+      <button type="button" class="modal-close" id="modalClose" aria-label="Tutup">&times;</button>
+      <span class="project-cat" id="modalCategory"></span>
+      <h3 id="modalTitle"></h3>
+      <p id="modalSummary"></p>
+      <div class="modal-section-label">Poin Utama &amp; Metodologi</div>
+      <ul class="modal-list" id="modalPoints"></ul>
+      <div class="modal-section-label">Kerangka / Tools</div>
+      <div class="tag-row" id="modalTags"></div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      /* =====================================================================
+       * KONFIGURASI ENDPOINT GOOGLE APPS SCRIPT
+       * Ganti teks di bawah dengan URL Web App (/exec) milik Anda dari:
+       * script.google.com -> Deploy -> Manage deployments -> Web app URL
+       * ===================================================================== */
+      const GAS_WEB_APP_URL = 'GANTI_DENGAN_URL_EXEC_APPS_SCRIPT_ANDA';
+
+      const PROJECTS = {
+        'pondok-rajeg': {
+          category: 'Riset Kualitatif · Studi Kasus',
+          title: 'Strategi Adaptasi UMKM di Sekitar Stasiun Pondok Rajeg dalam Merespons Reaktivasi Layanan KRL: Studi Kasus di Cibinong, Kabupaten Bogor',
+          summary: 'Penelitian lapangan kualitatif yang menargetkan publikasi jurnal terakreditasi Sinta 3. Fokus kajian diarahkan pada dinamika penyesuaian usaha mikro, kecil, dan menengah pasca reaktivasi Stasiun Pondok Rajeg tahun 2024.',
+          points: [
+            'Pendekatan studi kasus dengan rancangan wawancara mendalam yang mudah dipahami pelaku usaha lokal.',
+            'Melibatkan 10 informan lintas perspektif: UMKM eksisting, UMKM pendatang baru, penumpang KRL, dan perangkat lingkungan setempat.',
+            'Mengamati perubahan jam operasional, ragam produk, lokasi, serta pola interaksi dengan komuter.'
+          ],
+          tags: ['Studi Kasus', 'Target Sinta 3', '10 Informan', 'UMKM', 'Cibinong']
+        },
+        'modernland-jus': {
+          category: 'Riset Kualitatif · Fenomenologi',
+          title: 'Mengapa Memilih Jus? Studi Fenomenologi Pilihan Konsumen Kafe Jus Modern di Tengah Dominasi Ritel Kopi di Modernland, Kota Tangerang',
+          summary: 'Riset perilaku konsumen kualitatif (target Sinta 3) yang membedah pengalaman subjektif pembeli ketika memilih antara gerai jus modern (Jus Antara) dan ritel kopi (Kopi Kenangan) yang berlokasi berdekatan.',
+          points: [
+            'Menggunakan pendekatan fenomenologi untuk menggali alasan kesehatan, rasa, harga, hingga konteks sosial pembelian.',
+            'Protokol wawancara dirancang untuk 12 informan: dewasa muda usia 18–24 tahun, orang tua, dan staf kafe.',
+            'Bahasa instrumen disusun agar mengalir alami dan mudah dipahami oleh berbagai kelompok informan.'
+          ],
+          tags: ['Fenomenologi', 'Target Sinta 3', '12 Informan', 'Consumer Behavior', 'Tangerang']
+        },
+        'indolakto': {
+          category: 'Kajian Operasi & Rantai Pasok',
+          title: 'Analisis Operasi & Rantai Pasok PT Indolakto (Cicurug 3, Sukabumi)',
+          summary: 'Kajian akademik manajemen operasi dan rantai pasok dari hulu ke hilir pada fasilitas produksi PT Indolakto Cicurug 3 yang memproduksi Indomilk UHT, susu botol steril, dan Ichi Ocha.',
+          points: [
+            'Memetakan 11 langkah alur proses internal serta pergeseran operasi dari padat karya menuju otomasi padat modal.',
+            'Mencatat utilisasi 4 lini susu berkapasitas 26.000 unit/jam per lini (total 104.000 unit/jam), otomasi STV, serta efisiensi tenaga kerja (sekitar 180 staf dibanding sekitar 500 di pabrik lain).',
+            'Menelusuri ekonomi sirkular penanganan produk reject: dimanfaatkan untuk pakan ternak, budidaya maggot, kompos, serta daur ulang kemasan plastik dan kertas.'
+          ],
+          tags: ['Supply Chain', 'Otomasi STV', 'Manajemen Operasi', 'Ekonomi Sirkular']
+        },
+        'otsuka': {
+          category: 'Kajian Operasi & Sistem Informasi',
+          title: 'Analisis Operasi & SIM PT Amerta Indah Otsuka (Cicurug, Sukabumi)',
+          summary: 'Pemetaan operasi manufaktur dan sistem informasi pabrik Cicurug, Sukabumi yang memproduksi Pocari Sweat, ION Water, SOYJOY, Oronamin C, dan Fibe-Mini.',
+          points: [
+            'Mengkaji sumber air Gunung Salak serta teknologi inti proses produksi meliputi in-house blow molding dan aseptic filling.',
+            'Menelaah mekanisme daur ulang produk reject agar meminimalkan limbah operasional.',
+            'Memetakan integrasi Sistem Informasi Manajemen: TPS, MES, WMS, ERP, MIS, dan DSS beserta alur flowchart/DFD.'
+          ],
+          tags: ['Aseptic Filling', 'Blow Molding', 'ERP / MES / WMS', 'SIM']
+        },
+        'strategi-korporasi': {
+          category: 'Manajemen Strategis',
+          title: 'Rangkaian Kajian Strategis Perusahaan & Industri',
+          summary: 'Kompilasi analisis perkuliahan S1 Manajemen yang mengevaluasi posisi kompetitif dan arah pengembangan sejumlah perusahaan di Indonesia.',
+          points: [
+            'Objek kajian meliputi PT Mayora Indah Tbk (MYOR), Cinema XXI, Priangan TV, dan Kanky Footwear.',
+            'Menilai faktor eksternal dan internal secara sistematis untuk merumuskan alternatif strategi pertumbuhan.',
+            'Mengintegrasikan sudut pandang strategi bisnis, keuangan dasar, serta operasional layanan.'
+          ],
+          tags: ['SWOT', 'PESTEL', 'Porter Generic', 'Ansoff Matrix', 'IFE / EFE', 'IE Matrix', 'VRIO', 'Value Chain']
+        },
+        'zeekend-merch': {
+          category: 'Komunitas & Kemitraan',
+          title: 'Inisiatif Kemitraan Pemuda & Merchandise Zeekend Community',
+          summary: 'Peran sebagai Staff of Business Partnership di Zeekend dalam memperluas jejaring kolaborasi komunitas serta menyiapkan materi pendukung kegiatan.',
+          points: [
+            'Menyusun Term of Reference (ToR) dan surat undangan resmi untuk penjajakan koalisi pemuda bersama Youth Rangers.',
+            'Menyiapkan rancangan layout visual dan mockup merchandise komunitas (tote bag, stiker vinyl die-cut A3, dan pena kustom) menggunakan Canva.',
+            'Menjaga keselarasan pesan visual dan nilai komunitas untuk kebutuhan kolaborasi eksternal.'
+          ],
+          tags: ['Business Partnership', 'ToR', 'Youth Coalition', 'Canva']
+        }
+      };
+
+      // Smooth scrolling
+      function scrollToSection(id) {
+        const el = document.getElementById(id);
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }
+
+      const navLinks = document.getElementById('navLinks');
+      const menuToggle = document.getElementById('menuToggle');
+      const navbar = document.getElementById('navbar');
+
+      document.querySelectorAll('[data-scroll]').forEach(function (link) {
+        link.addEventListener('click', function (e) {
+          e.preventDefault();
+          const targetId = link.getAttribute('data-scroll');
+          scrollToSection(targetId);
+          navLinks.classList.remove('open');
+        });
+      });
+
+      menuToggle.addEventListener('click', function () {
+        navLinks.classList.toggle('open');
+      });
+
+      document.getElementById('backTop').addEventListener('click', function () {
+        scrollToSection('beranda');
+      });
+
+      window.addEventListener('scroll', function () {
+        if (window.scrollY > 24) {
+          navbar.classList.add('scrolled');
+        } else {
+          navbar.classList.remove('scrolled');
+        }
+      });
+
+      // Highlight menu aktif sesuai posisi scroll
+      const sections = document.querySelectorAll('section[id]');
+      const menuAnchors = document.querySelectorAll('.nav-links a[data-scroll]');
+
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              const id = entry.target.getAttribute('id');
+              menuAnchors.forEach(function (a) {
+                a.classList.toggle('active', a.getAttribute('data-scroll') === id);
+              });
+            }
+          });
+        }, { rootMargin: '-40% 0px -50% 0px' });
+
+        sections.forEach(function (sec) { observer.observe(sec); });
+      }
+
+      // Filter kartu portofolio
+      const filterBtns = document.querySelectorAll('.filter-btn');
+      const projectCards = document.querySelectorAll('.project-card');
+
+      filterBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const cat = btn.getAttribute('data-filter');
+          filterBtns.forEach(function (b) { b.classList.remove('active'); });
+          btn.classList.add('active');
+
+          projectCards.forEach(function (card) {
+            const match = (cat === 'all') || (card.getAttribute('data-category') === cat);
+            card.classList.toggle('hidden', !match);
+          });
+        });
+      });
+
+      // Modal detail proyek
+      const modal = document.getElementById('projectModal');
+      const modalClose = document.getElementById('modalClose');
+      const modalCategory = document.getElementById('modalCategory');
+      const modalTitle = document.getElementById('modalTitle');
+      const modalSummary = document.getElementById('modalSummary');
+      const modalPoints = document.getElementById('modalPoints');
+      const modalTags = document.getElementById('modalTags');
+
+      function openModal(key) {
+        const data = PROJECTS[key];
+        if (!data) return;
+
+        modalCategory.textContent = data.category;
+        modalTitle.textContent = data.title;
+        modalSummary.textContent = data.summary;
+
+        modalPoints.innerHTML = '';
+        data.points.forEach(function (pt) {
+          const li = document.createElement('li');
+          li.textContent = pt;
+          modalPoints.appendChild(li);
+        });
+
+        modalTags.innerHTML = '';
+        data.tags.forEach(function (tg) {
+          const span = document.createElement('span');
+          span.className = 'tag';
+          span.textContent = tg;
+          modalTags.appendChild(span);
+        });
+
+        modal.classList.add('open');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeModal() {
+        modal.classList.remove('open');
+        document.body.style.overflow = '';
+      }
+
+      document.querySelectorAll('.btn-detail').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          openModal(btn.getAttribute('data-project'));
+        });
+      });
+
+      modalClose.addEventListener('click', closeModal);
+      modal.addEventListener('click', function (e) {
+        if (e.target === modal) closeModal();
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && modal.classList.contains('open')) closeModal();
+      });
+
+      // Pengiriman formulir kontak ke endpoint doPost Google Apps Script
+      const form = document.getElementById('contactForm');
+      const submitBtn = document.getElementById('submitBtn');
+      const formStatus = document.getElementById('formStatus');
+
+      function showStatus(type, msg) {
+        formStatus.className = 'form-status ' + type;
+        formStatus.textContent = msg;
+      }
+
+      function isEndpointReady(url) {
+        return typeof url === 'string'
+          && url.startsWith('https://script.google.com/macros/s/')
+          && url.endsWith('/exec');
+      }
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        formStatus.className = 'form-status';
+        formStatus.textContent = '';
+
+        const payload = {
+          nama: document.getElementById('nama').value.trim(),
+          email: document.getElementById('email').value.trim(),
+          subjek: document.getElementById('subjek').value.trim(),
+          pesan: document.getElementById('pesan').value.trim(),
+          website: document.getElementById('website').value.trim()
+        };
+
+        if (payload.nama.length < 2) {
+          showStatus('error', 'Mohon isi nama lengkap (minimal 2 karakter).');
+          return;
+        }
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(payload.email)) {
+          showStatus('error', 'Mohon masukkan alamat email yang valid.');
+          return;
+        }
+        if (payload.pesan.length < 10) {
+          showStatus('error', 'Mohon tulis pesan minimal 10 karakter.');
+          return;
+        }
+
+        if (!isEndpointReady(GAS_WEB_APP_URL)) {
+          showStatus('error', 'Endpoint belum dikonfigurasi. Isi konstanta GAS_WEB_APP_URL di index.html dengan URL Web App (/exec) dari Google Apps Script Anda.');
+          return;
+        }
+
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Mengirim pesan...';
+
+        // Content-Type text/plain digunakan agar tidak memicu preflight OPTIONS (CORS) di Apps Script
+        fetch(GAS_WEB_APP_URL, {
+          method: 'POST',
+          redirect: 'follow',
+          headers: {
+            'Content-Type': 'text/plain;charset=utf-8'
+          },
+          body: JSON.stringify(payload)
+        })
+          .then(function (response) {
+            return response.text().then(function (text) {
+              if (!response.ok) {
+                throw new Error('HTTP ' + response.status);
+              }
+              try {
+                return JSON.parse(text);
+              } catch (parseErr) {
+                throw new Error('Respon bukan JSON. Pastikan akses Web App Apps Script diatur ke Anyone dan fungsi doPost sudah di-deploy ulang sebagai New version.');
+              }
+            });
+          })
+          .then(function (res) {
+            submitBtn.disabled = false;
+            submitBtn.textContent = 'Kirim Pesan';
+            if (res && res.success) {
+              showStatus('success', res.message || 'Pesan berhasil terkirim.');
+              form.reset();
+            } else {
+              showStatus('error', (res && res.message) || 'Pesan gagal dikirim.');
+            }
+          })
+          .catch(function (err) {
+            submitBtn.disabled = false;
+            submitBtn.textContent = 'Kirim Pesan';
+            showStatus(
+              'error',
+              err && err.message && err.message.indexOf('Respon bukan JSON') === 0
+                ? err.message
+                : 'Gagal terhubung ke server Apps Script. Periksa URL /exec, koneksi internet, atau pengaturan akses deployment.'
+            );
+          });
+      });
+    })();
+  </script>
+</body>
+</html>
