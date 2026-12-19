@@ -1,975 +1,2053 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Syahid — Portfolio &amp; Personal Website</title>
-  <meta name="description" content="Website portfolio dan personal Syahid — Mahasiswa S1 Manajemen yang berfokus pada strategi bisnis, consumer insights, riset kualitatif, dan edukasi.">
-  <meta name="author" content="Syahid">
-  <meta name="theme-color" content="#0B1F3A">
-
-  <!-- Open Graph untuk pratinjau tautan di WhatsApp / LinkedIn -->
-  <meta property="og:title" content="Syahid — Portfolio &amp; Personal Website">
-  <meta property="og:description" content="Undergraduate Management Student | Business Strategy, Consumer Insights &amp; Teaching Enthusiast.">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://fauzansaf15-lgtm.github.io/">
-
-  <!-- Favicon SVG bawaan agar tidak muncul error 404 di GitHub Pages -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230B1F3A'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial,sans-serif' font-size='36' font-weight='700' fill='%23FFFFFF'%3ES%3C/text%3E%3C/svg%3E">
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Syahid Ahmad Fauzan | Portofolio &amp; Profil Profesional</title>
+  <meta name="description" content="Website portofolio Syahid Ahmad Fauzan — Mahasiswa Manajemen kelas Excellence MNC University, penerima beasiswa 50%. Fokus pada Business Development, Leadership, HR Management, dan Entrepreneurship." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
   <style>
-    :root { --navy-950: #071426; --navy-900: #0B1F3A; --navy-800: #122E53; --navy-700: #1B4272; --navy-100: #E6EEF8; --accent: #2563EB; --accent-soft: #3B82F6; --gold: #C89B3C; --bg: #F8FAFC; --surface: #FFFFFF; --text: #0F172A; --muted: #475569; --border: #E2E8F0; --radius: 14px; --shadow-sm: 0 2px 8px rgba(11, 31, 58, 0.06); --shadow-md: 0 10px 30px rgba(11, 31, 58, 0.10); --shadow-lg: 0 20px 50px rgba(7, 20, 38, 0.18); }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-    body { font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background-color: var(--bg); color: var(--text); line-height: 1.65; overflow-x: hidden; }
-    a { color: inherit; text-decoration: none; }
-    .container { width: 100%; max-width: 1140px; margin: 0 auto; padding: 0 24px; }
-
-    /* ========== NAVBAR ========== */
-    .navbar { position: fixed; top: 0; left: 0; right: 0; z-index: 1000; background: rgba(11, 31, 58, 0.92); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid rgba(255, 255, 255, 0.08); transition: background 0.25s ease, box-shadow 0.25s ease; }
-    .navbar.scrolled { background: rgba(7, 20, 38, 0.97); box-shadow: 0 4px 20px rgba(7, 20, 38, 0.25); }
-    .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 70px; }
-    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.1rem; color: #FFFFFF; letter-spacing: -0.02em; }
-    .brand-badge { width: 34px; height: 34px; border-radius: 9px; background: linear-gradient(135deg, var(--accent-soft), var(--navy-700)); border: 1px solid rgba(255, 255, 255, 0.22); display: inline-flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.95rem; color: #FFFFFF; }
-    .nav-links { display: flex; align-items: center; gap: 28px; list-style: none; }
-    .nav-links a { font-size: 0.9rem; font-weight: 500; color: rgba(255, 255, 255, 0.8); transition: color 0.2s ease; position: relative; padding: 4px 0; }
-    .nav-links a:hover, .nav-links a.active { color: #FFFFFF; }
-    .nav-links a.active::after { content: ''; position: absolute; left: 0; right: 0; bottom: -2px; height: 2px; border-radius: 99px; background: var(--gold); }
-    .nav-cta { padding: 8px 16px !important; border-radius: 8px; background: var(--accent); color: #FFFFFF !important; font-weight: 600 !important; transition: background 0.2s ease, transform 0.2s ease !important; }
-    .nav-cta:hover { background: #1D4ED8; transform: translateY(-1px); }
-    .nav-cta.active::after { display: none; }
-    .menu-toggle { display: none; background: transparent; border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 8px; padding: 8px; color: #FFFFFF; cursor: pointer; }
-
-    /* ========== HERO ========== */
-    .hero { padding: 132px 0 92px; background: radial-gradient(circle at 82% 22%, rgba(59, 130, 246, 0.22), transparent 42%), radial-gradient(circle at 12% 85%, rgba(200, 155, 60, 0.14), transparent 36%), linear-gradient(155deg, var(--navy-950) 0%, var(--navy-900) 55%, var(--navy-800) 100%); color: #FFFFFF; position: relative; overflow: hidden; }
-    .hero::before { content: ''; position: absolute; inset: 0; background-image: linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px); background-size: 42px 42px; pointer-events: none; }
-    .hero-grid { position: relative; z-index: 1; display: grid; grid-template-columns: 1.25fr 0.85fr; gap: 48px; align-items: center; }
-    .hero-pill { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px; background: rgba(255, 255, 255, 0.09); border: 1px solid rgba(255, 255, 255, 0.18); font-size: 0.82rem; font-weight: 600; color: #E2E8F0; margin-bottom: 20px; }
-    .hero-pill .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--gold); }
-    .hero h1 { font-size: clamp(2.1rem, 4.2vw, 3.25rem); font-weight: 800; line-height: 1.14; letter-spacing: -0.03em; margin-bottom: 14px; }
-    .hero h1 span { color: #93C5FD; }
-    .hero-role { font-size: clamp(1rem, 1.8vw, 1.18rem); font-weight: 600; color: var(--gold); margin-bottom: 18px; line-height: 1.45; }
-    .hero-desc { font-size: 1rem; color: rgba(241, 245, 249, 0.86); max-width: 580px; margin-bottom: 30px; }
-    .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; }
-    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 22px; border-radius: 10px; font-weight: 600; font-size: 0.94rem; font-family: inherit; cursor: pointer; border: none; transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease; }
-    .btn:disabled { opacity: 0.72; cursor: not-allowed; transform: none !important; }
-    .btn-primary { background: var(--accent); color: #FFFFFF; box-shadow: 0 8px 20px rgba(37, 99, 235, 0.35); }
-    .btn-primary:hover { background: #1D4ED8; transform: translateY(-2px); }
-    .btn-outline-light { background: rgba(255, 255, 255, 0.08); color: #FFFFFF; border: 1px solid rgba(255, 255, 255, 0.28); }
-    .btn-outline-light:hover { background: rgba(255, 255, 255, 0.16); transform: translateY(-2px); }
-    .hero-card { background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 20px; padding: 28px; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); box-shadow: var(--shadow-lg); }
-    .avatar-row { display: flex; align-items: center; gap: 14px; margin-bottom: 24px; padding-bottom: 20px; border-bottom: 1px solid rgba(255, 255, 255, 0.12); }
-    .avatar-monogram { width: 56px; height: 56px; border-radius: 14px; background: linear-gradient(135deg, #2563EB, #0EA5E9); display: flex; align-items: center; justify-content: center; font-size: 1.5rem; font-weight: 800; color: #FFFFFF; flex-shrink: 0; overflow: hidden; }
-    .avatar-monogram img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .avatar-meta strong { display: block; font-size: 1.08rem; font-weight: 700; color: #FFFFFF; }
-    .avatar-meta span { font-size: 0.84rem; color: rgba(226, 232, 240, 0.8); }
-    .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-    .stat-item { background: rgba(7, 20, 38, 0.45); border: 1px solid rgba(255, 255, 255, 0.09); border-radius: 12px; padding: 14px; }
-    .stat-item .val { font-size: 1.35rem; font-weight: 800; color: #FFFFFF; line-height: 1.2; }
-    .stat-item .lbl { font-size: 0.78rem; color: rgba(203, 213, 225, 0.85); margin-top: 4px; }
-
-    /* ========== SECTIONS ========== */
-    section { padding: 84px 0; scroll-margin-top: 70px; }
-    .section-alt { background: #FFFFFF; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
-    .section-header { max-width: 680px; margin-bottom: 42px; }
-    .eyebrow { display: inline-block; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--navy-700); margin-bottom: 8px; }
-    .section-title { font-size: clamp(1.6rem, 2.8vw, 2.1rem); font-weight: 800; color: var(--navy-900); letter-spacing: -0.025em; margin-bottom: 10px; }
-    .section-subtitle { color: var(--muted); font-size: 0.98rem; }
-
-    /* ========== ABOUT ========== */
-    .about-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 36px; align-items: start; }
-    .about-text p { color: #334155; margin-bottom: 16px; font-size: 0.98rem; }
-    .about-text p:last-child { margin-bottom: 0; }
-    .pillar-list { display: flex; flex-direction: column; gap: 14px; }
-    .pillar-card { background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--navy-900); border-radius: 12px; padding: 18px 20px; box-shadow: var(--shadow-sm); }
-    .pillar-card h3 { font-size: 0.98rem; font-weight: 700; color: var(--navy-900); margin-bottom: 4px; }
-    .pillar-card p { font-size: 0.88rem; color: var(--muted); }
-
-    /* ========== TIMELINE / EXPERIENCE ========== */
-    .timeline { position: relative; display: flex; flex-direction: column; gap: 20px; padding-left: 28px; }
-    .timeline::before { content: ''; position: absolute; left: 7px; top: 8px; bottom: 8px; width: 2px; background: #CBD5E1; }
-    .tl-item { position: relative; background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px 24px; transition: border-color 0.2s ease, box-shadow 0.2s ease; }
-    .tl-item:hover { border-color: #93C5FD; box-shadow: var(--shadow-sm); }
-    .tl-item::before { content: ''; position: absolute; left: -28px; top: 26px; width: 14px; height: 14px; border-radius: 50%; background: var(--navy-900); border: 3px solid #FFFFFF; box-shadow: 0 0 0 2px var(--navy-700); }
-    .tl-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 6px; }
-    .tl-role { font-size: 1.05rem; font-weight: 700; color: var(--navy-900); }
-    .tl-badge { font-size: 0.78rem; font-weight: 600; padding: 4px 10px; border-radius: 999px; background: var(--navy-100); color: var(--navy-900); }
-    .tl-org { font-size: 0.9rem; font-weight: 600; color: var(--accent); margin-bottom: 8px; }
-    .tl-desc { font-size: 0.92rem; color: #334155; }
-
-    /* ========== PORTFOLIO ========== */
-    .filter-bar { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 28px; }
-    .filter-btn { padding: 8px 16px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--muted); font-family: inherit; font-size: 0.86rem; font-weight: 600; cursor: pointer; transition: all 0.2s ease; }
-    .filter-btn:hover { border-color: var(--navy-700); color: var(--navy-900); }
-    .filter-btn.active { background: var(--navy-900); border-color: var(--navy-900); color: #FFFFFF; }
-    .project-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
-    .project-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; display: flex; flex-direction: column; box-shadow: var(--shadow-sm); transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease; }
-    .project-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); border-color: #BFDBFE; }
-    .project-card.hidden { display: none; }
-    .project-cat { display: inline-block; align-self: flex-start; font-size: 0.74rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--navy-700); background: var(--navy-100); padding: 4px 10px; border-radius: 6px; margin-bottom: 14px; }
-    .project-card h3 { font-size: 1.04rem; font-weight: 700; color: var(--navy-900); line-height: 1.38; margin-bottom: 10px; }
-    .project-card p { font-size: 0.89rem; color: var(--muted); margin-bottom: 18px; flex-grow: 1; }
-    .tag-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 18px; }
-    .tag { font-size: 0.74rem; font-weight: 600; padding: 3px 9px; border-radius: 6px; background: #F1F5F9; color: #334155; }
-    .btn-detail { align-self: flex-start; background: transparent; border: none; padding: 0; font-family: inherit; font-size: 0.88rem; font-weight: 700; color: var(--accent); cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: gap 0.2s ease, color 0.2s ease; }
-    .btn-detail:hover { color: var(--navy-900); gap: 10px; }
-
-    /* ========== SKILLS ========== */
-    .skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
-    .skill-box { background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; }
-    .skill-icon { width: 42px; height: 42px; border-radius: 10px; background: var(--navy-900); color: #FFFFFF; display: flex; align-items: center; justify-content: center; margin-bottom: 16px; }
-    .skill-box h3 { font-size: 1.02rem; font-weight: 700; color: var(--navy-900); margin-bottom: 12px; }
-    .chip-wrap { display: flex; flex-wrap: wrap; gap: 8px; }
-    .chip { font-size: 0.82rem; font-weight: 600; padding: 6px 11px; border-radius: 8px; background: #FFFFFF; border: 1px solid var(--border); color: #1E293B; }
-
-    /* ========== CONTACT ========== */
-    .contact-grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 36px; align-items: start; }
-    .contact-info-card { background: linear-gradient(155deg, var(--navy-900), var(--navy-800)); color: #FFFFFF; border-radius: 18px; padding: 32px; box-shadow: var(--shadow-md); }
-    .contact-info-card h3 { font-size: 1.3rem; font-weight: 700; margin-bottom: 12px; }
-    .contact-info-card p { color: rgba(226, 232, 240, 0.88); font-size: 0.94rem; margin-bottom: 24px; }
-    .info-list { display: flex; flex-direction: column; gap: 14px; margin-bottom: 26px; }
-    .info-row { display: flex; align-items: flex-start; gap: 12px; font-size: 0.9rem; color: #E2E8F0; }
-    .info-row svg { flex-shrink: 0; margin-top: 2px; color: var(--gold); }
-    .social-row { display: flex; flex-wrap: wrap; gap: 10px; }
-    .social-link { display: inline-flex; align-items: center; gap: 8px; padding: 9px 14px; border-radius: 9px; background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.18); font-size: 0.85rem; font-weight: 600; color: #FFFFFF; transition: background 0.2s ease; }
-    .social-link:hover { background: rgba(255, 255, 255, 0.2); }
-    .contact-form-card { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 32px; box-shadow: var(--shadow-sm); }
-    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-    .form-group { margin-bottom: 16px; }
-    .form-group label { display: block; font-size: 0.85rem; font-weight: 600; color: var(--navy-900); margin-bottom: 6px; }
-    .form-group input, .form-group textarea { width: 100%; padding: 11px 14px; border-radius: 9px; border: 1px solid #CBD5E1; background: #F8FAFC; font-family: inherit; font-size: 0.92rem; color: var(--text); transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease; }
-    .form-group input:focus, .form-group textarea:focus { outline: none; background: #FFFFFF; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15); }
-    .form-group textarea { resize: vertical; min-height: 120px; }
-    .hp-field { position: absolute; left: -9999px; opacity: 0; pointer-events: none; }
-    .form-status { margin-top: 14px; padding: 12px 14px; border-radius: 9px; font-size: 0.88rem; font-weight: 500; display: none; }
-    .form-status.success { display: block; background: #ECFDF5; color: #065F46; border: 1px solid #A7F3D0; }
-    .form-status.error { display: block; background: #FEF2F2; color: #991B1B; border: 1px solid #FECACA; }
-
-    /* ========== FOOTER ========== */
-    footer { background: var(--navy-950); color: rgba(226, 232, 240, 0.8); padding: 28px 0; font-size: 0.86rem; }
-    .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
-    .back-top { color: #93C5FD; font-weight: 600; background: none; border: none; cursor: pointer; font-family: inherit; font-size: 0.86rem; }
-    .back-top:hover { text-decoration: underline; }
-
-    /* ========== MODAL ========== */
-    .modal-backdrop { position: fixed; inset: 0; background: rgba(7, 20, 38, 0.7); backdrop-filter: blur(4px); z-index: 2000; display: none; align-items: center; justify-content: center; padding: 20px; }
-    .modal-backdrop.open { display: flex; }
-    .modal-box { background: #FFFFFF; border-radius: 18px; max-width: 640px; width: 100%; max-height: 88vh; overflow-y: auto; padding: 30px; box-shadow: var(--shadow-lg); position: relative; animation: modalIn 0.2s ease; }
-
-    @keyframes modalIn {
-    from { opacity: 0; transform: translateY(12px) scale(0.98); }
-    to { opacity: 1; transform: translateY(0) scale(1); }
+    :root {
+      --navy-950: #061024;
+      --navy-900: #0b1c3c;
+      --navy-800: #112954;
+      --navy-700: #1b3b73;
+      --navy-600: #264f96;
+      --sky-400: #38bdf8;
+      --sky-500: #0ea5e9;
+      --sky-100: #e0f2fe;
+      --gold-400: #f5c451;
+      --bg-light: #f4f7fb;
+      --surface: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --text-light: #cbd5e1;
+      --border: #e2e8f0;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --shadow-sm: 0 4px 16px rgba(6, 16, 36, 0.06);
+      --shadow-lg: 0 18px 42px rgba(6, 16, 36, 0.14);
+      --max-w: 1140px;
     }
-    .modal-close { position: absolute; top: 18px; right: 18px; width: 34px; height: 34px; border-radius: 8px; border: 1px solid var(--border); background: #F8FAFC; color: var(--navy-900); font-size: 1.2rem; line-height: 1; cursor: pointer; }
-    .modal-close:hover { background: #E2E8F0; }
-    .modal-box h3 { font-size: 1.25rem; font-weight: 800; color: var(--navy-900); margin: 10px 36px 12px 0; line-height: 1.35; }
-    .modal-section-label { font-size: 0.76rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--navy-700); margin: 18px 0 6px; }
-    .modal-box p { font-size: 0.94rem; color: #334155; }
-    .modal-list { padding-left: 18px; font-size: 0.92rem; color: #334155; }
-    .modal-list li { margin-bottom: 6px; }
 
-    /* ========== RESPONSIVE ========== */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Inter", system-ui, -apple-system, sans-serif;
+      color: var(--text-main);
+      background-color: var(--bg-light);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, .brand {
+      font-family: "Plus Jakarta Sans", "Inter", sans-serif;
+      line-height: 1.2;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Navbar */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 100;
+      background: rgba(6, 16, 36, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+    }
+
+    .brand {
+      color: #fff;
+      font-weight: 800;
+      font-size: 1.2rem;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--sky-500), var(--navy-600));
+      display: grid;
+      place-items: center;
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--text-light);
+      font-size: 0.92rem;
+      font-weight: 500;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--sky-400);
+    }
+
+    .nav-cta {
+      padding: 9px 18px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--sky-400) !important;
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      transition: all 0.2s ease !important;
+    }
+
+    .nav-cta:hover {
+      background: var(--sky-500);
+      color: #fff !important;
+    }
+
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 8px;
+      color: #fff;
+      padding: 7px 10px;
+      font-size: 1.15rem;
+      cursor: pointer;
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 132px 0 88px;
+      background:
+        radial-gradient(circle at 80% 18%, rgba(56, 189, 248, 0.16), transparent 36%),
+        radial-gradient(circle at 12% 88%, rgba(27, 59, 115, 0.55), transparent 44%),
+        linear-gradient(155deg, var(--navy-950) 0%, var(--navy-900) 56%, var(--navy-800) 100%);
+      color: #fff;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.85fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 15px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: var(--gold-400);
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.2rem, 4.4vw, 3.4rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin-bottom: 14px;
+    }
+
+    .hero-tagline {
+      font-size: clamp(1.05rem, 1.8vw, 1.26rem);
+      color: var(--sky-400);
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+
+    .hero-desc {
+      color: var(--text-light);
+      font-size: 1rem;
+      max-width: 560px;
+      margin-bottom: 28px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 30px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 24px;
+      border-radius: 10px;
+      font-size: 0.94rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      background: var(--sky-500);
+      color: #fff;
+      box-shadow: 0 8px 20px rgba(14, 165, 233, 0.3);
+    }
+
+    .btn-primary:hover {
+      background: #0284c7;
+    }
+
+    .btn-outline-light {
+      background: rgba(255, 255, 255, 0.06);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+    }
+
+    .btn-outline-light:hover {
+      background: rgba(255, 255, 255, 0.14);
+    }
+
+    .btn-navy {
+      background: var(--navy-900);
+      color: #fff;
+    }
+
+    .btn-navy:hover {
+      background: var(--navy-700);
+    }
+
+    .btn-soft {
+      background: var(--sky-100);
+      color: var(--navy-800);
+    }
+
+    .btn-soft:hover {
+      background: #bae6fd;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      max-width: 520px;
+      padding-top: 22px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .stat-num {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .stat-label {
+      font-size: 0.78rem;
+      color: var(--text-light);
+      line-height: 1.35;
+    }
+
+    /* Quick Social Links in Hero */
+    .hero-socials {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-top: 22px;
+    }
+
+    .social-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #e2e8f0;
+      font-size: 0.82rem;
+      font-weight: 500;
+      transition: all 0.2s ease;
+    }
+
+    .social-pill:hover {
+      background: rgba(56, 189, 248, 0.18);
+      border-color: rgba(56, 189, 248, 0.55);
+      color: #fff;
+      transform: translateY(-2px);
+    }
+
+    .social-pill svg {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+    }
+
+    /* Profile Card */
+    .profile-wrap {
+      display: flex;
+      justify-content: center;
+    }
+
+    .profile-card {
+      position: relative;
+      width: 100%;
+      max-width: 340px;
+      border-radius: 26px;
+      padding: 12px;
+      background: linear-gradient(145deg, rgba(56, 189, 248, 0.35), rgba(255, 255, 255, 0.08));
+      box-shadow: 0 28px 60px rgba(0, 0, 0, 0.42);
+    }
+
+    .profile-frame {
+      position: relative;
+      border-radius: 18px;
+      overflow: hidden;
+      background: var(--navy-800);
+      aspect-ratio: 4 / 5;
+    }
+
+    .profile-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 18%;
+    }
+
+    .profile-caption {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: rgba(6, 16, 36, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .profile-caption strong {
+      display: block;
+      font-size: 0.88rem;
+      color: #fff;
+    }
+
+    .profile-caption span {
+      font-size: 0.75rem;
+      color: var(--text-light);
+    }
+
+    .status-dot {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: #86efac;
+      white-space: nowrap;
+    }
+
+    .status-dot::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #4ade80;
+      box-shadow: 0 0 0 4px rgba(74, 222, 128, 0.2);
+    }
+
+    /* Section Base */
+    section {
+      padding: 84px 0;
+    }
+
+    .section-head {
+      max-width: 720px;
+      margin-bottom: 42px;
+    }
+
+    .section-kicker {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--navy-600);
+      background: var(--sky-100);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.75rem, 3vw, 2.35rem);
+      color: var(--navy-950);
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+    }
+
+    .section-head p {
+      color: var(--text-muted);
+      font-size: 0.98rem;
+    }
+
+    /* Tentang Saya */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.85fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .about-story {
+      padding: 34px;
+    }
+
+    .about-story p {
+      color: #334155;
+      margin-bottom: 16px;
+      font-size: 0.97rem;
+    }
+
+    .about-quote {
+      margin-top: 22px;
+      padding: 18px 22px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, var(--navy-900), var(--navy-700));
+      color: #fff;
+      border-left: 4px solid var(--sky-400);
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-weight: 700;
+      font-size: 1.04rem;
+    }
+
+    .about-side {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .info-box {
+      padding: 26px;
+    }
+
+    .info-box h3 {
+      font-size: 1.05rem;
+      color: var(--navy-950);
+      margin-bottom: 16px;
+    }
+
+    .info-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .info-list li {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #eef2f7;
+    }
+
+    .info-list li:last-child {
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .info-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #64748b;
+    }
+
+    .info-value {
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: var(--navy-900);
+    }
+
+    .interest-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .interest-chip {
+      padding: 11px 12px;
+      border-radius: 10px;
+      background: #f1f5f9;
+      border: 1px solid #e2e8f0;
+      color: var(--navy-900);
+      font-size: 0.83rem;
+      font-weight: 600;
+      text-align: center;
+    }
+
+    /* Pengalaman & Peran Aktif */
+    .exp-section {
+      background: #ffffff;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+
+    .tab-btn {
+      padding: 10px 20px;
+      border-radius: 999px;
+      background: #f1f5f9;
+      border: 1px solid #dbe3ee;
+      color: var(--navy-900);
+      font-family: "Inter", sans-serif;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn.active {
+      background: var(--navy-900);
+      border-color: var(--navy-900);
+      color: #fff;
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+      animation: fadeUp 0.28s ease;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .exp-card {
+      padding: 26px;
+      border-radius: var(--radius-lg);
+      background: var(--bg-light);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .exp-card:hover {
+      transform: translateY(-3px);
+      border-color: #93c5fd;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .exp-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .exp-badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      letter-spacing: 0.03em;
+    }
+
+    .badge-active {
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    .badge-org {
+      background: var(--sky-100);
+      color: var(--navy-800);
+    }
+
+    .badge-work {
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    .badge-edu {
+      background: #e0e7ff;
+      color: #3730a3;
+    }
+
+    .exp-card h3 {
+      font-size: 1.08rem;
+      color: var(--navy-950);
+    }
+
+    .exp-org {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--navy-600);
+    }
+
+    .exp-card p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    /* Portfolio */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 30px;
+    }
+
+    .filter-btn {
+      padding: 8px 18px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--navy-600);
+      color: var(--navy-900);
+    }
+
+    .filter-btn.active {
+      background: var(--navy-900);
+      color: #fff;
+      border-color: var(--navy-900);
+    }
+
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 24px;
+    }
+
+    .port-card {
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .port-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .port-card.hidden {
+      display: none;
+    }
+
+    .port-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .port-cat {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--navy-700);
+      background: var(--sky-100);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .port-type {
+      font-size: 0.75rem;
+      color: #64748b;
+      font-weight: 500;
+    }
+
+    .port-card h3 {
+      font-size: 1.1rem;
+      color: var(--navy-950);
+      margin-bottom: 10px;
+    }
+
+    .port-course {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--navy-600);
+      margin-bottom: 10px;
+    }
+
+    .port-desc {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+      flex-grow: 1;
+    }
+
+    .port-metrics {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .metric-pill {
+      background: var(--bg-light);
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+
+    .metric-pill strong {
+      display: block;
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 0.96rem;
+      color: var(--navy-900);
+    }
+
+    .metric-pill span {
+      font-size: 0.72rem;
+      color: #64748b;
+    }
+
+    .port-actions {
+      display: flex;
+      gap: 10px;
+      padding-top: 14px;
+      border-top: 1px solid #eef2f7;
+    }
+
+    .port-actions .btn {
+      flex: 1;
+      padding: 10px 14px;
+      font-size: 0.84rem;
+    }
+
+    /* Contact / Footer */
+    .contact-section {
+      background:
+        radial-gradient(circle at 85% 20%, rgba(56, 189, 248, 0.14), transparent 36%),
+        linear-gradient(160deg, var(--navy-900), var(--navy-950));
+      color: #fff;
+      padding: 80px 0 42px;
+    }
+
+    .contact-intro {
+      max-width: 680px;
+      margin-bottom: 34px;
+    }
+
+    .contact-kicker {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--sky-400);
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .contact-intro h2 {
+      font-size: clamp(1.7rem, 3vw, 2.25rem);
+      margin-bottom: 10px;
+    }
+
+    .contact-intro p {
+      color: var(--text-light);
+      font-size: 0.96rem;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
+      gap: 18px;
+      padding-bottom: 44px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .contact-card {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 16px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .contact-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(56, 189, 248, 0.5);
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .contact-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.32);
+      color: var(--sky-400);
+      display: grid;
+      place-items: center;
+    }
+
+    .contact-icon svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    .contact-label {
+      font-size: 0.74rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #94a3b8;
+    }
+
+    .contact-value {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: #fff;
+      word-break: break-word;
+    }
+
+    .contact-card-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: auto;
+      padding-top: 4px;
+    }
+
+    .contact-btn {
+      flex: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      font-family: "Inter", sans-serif;
+      cursor: pointer;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .contact-btn:hover {
+      background: var(--sky-500);
+      border-color: var(--sky-500);
+    }
+
+    .contact-btn-primary {
+      background: var(--sky-500);
+      border-color: var(--sky-500);
+    }
+
+    .contact-btn-primary:hover {
+      background: #0284c7;
+      border-color: #0284c7;
+    }
+
+    .contact-btn.copied {
+      background: #16a34a;
+      border-color: #16a34a;
+    }
+
+    .footer-bottom {
+      padding-top: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 0.84rem;
+      color: #94a3b8;
+    }
+
+    .footer-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a:hover {
+      color: var(--sky-400);
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(6, 16, 36, 0.76);
+      backdrop-filter: blur(5px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-dialog {
+      width: 100%;
+      max-width: 760px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: #fff;
+      border-radius: 20px;
+      box-shadow: 0 32px 72px rgba(0, 0, 0, 0.45);
+      animation: fadeUp 0.22s ease;
+    }
+
+    .modal-header {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      background: var(--navy-900);
+      color: #fff;
+      padding: 22px 26px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .modal-header h3 {
+      font-size: 1.2rem;
+      margin-top: 6px;
+    }
+
+    .modal-close {
+      background: rgba(255, 255, 255, 0.12);
+      border: none;
+      color: #fff;
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      font-size: 1.2rem;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .modal-close:hover {
+      background: rgba(255, 255, 255, 0.24);
+    }
+
+    .modal-body {
+      padding: 26px;
+      font-size: 0.94rem;
+      color: #334155;
+    }
+
+    .modal-body h4 {
+      color: var(--navy-950);
+      font-size: 0.98rem;
+      margin: 18px 0 8px;
+    }
+
+    .modal-body ul {
+      padding-left: 20px;
+      margin-bottom: 12px;
+    }
+
+    .modal-body li {
+      margin-bottom: 6px;
+    }
+
+    .modal-table-wrap {
+      overflow-x: auto;
+      margin: 14px 0;
+    }
+
+    .modal-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+    }
+
+    .modal-table th,
+    .modal-table td {
+      padding: 9px 11px;
+      border: 1px solid #e2e8f0;
+      text-align: left;
+    }
+
+    .modal-table th {
+      background: var(--navy-900);
+      color: #fff;
+      font-weight: 600;
+    }
+
+    .modal-table tr:nth-child(even) td {
+      background: #f8fafc;
+    }
+
+    .modal-highlight {
+      margin-top: 16px;
+      padding: 14px 18px;
+      border-radius: 12px;
+      background: var(--sky-100);
+      border-left: 4px solid var(--navy-700);
+      color: var(--navy-950);
+      font-size: 0.9rem;
+    }
+
+    .modal-footer {
+      padding: 16px 26px 24px;
+      border-top: 1px solid #eef2f7;
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .chart-box {
+      margin: 14px 0;
+      padding: 14px;
+      border-radius: 12px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+    }
+
+    /* Responsive */
     @media (max-width: 960px) {
-    .hero-grid, .about-grid, .contact-grid { grid-template-columns: 1fr; }
-    .project-grid, .skills-grid { grid-template-columns: repeat(2, 1fr); }
+      .hero-grid,
+      .about-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding-top: 112px;
+      }
+
+      .profile-wrap {
+        order: -1;
+      }
+
+      .profile-card {
+        max-width: 280px;
+      }
     }
 
-    @media (max-width: 720px) {
-    .menu-toggle { display: inline-flex; }
-    .nav-links { display: none; position: absolute; top: 70px; left: 0; right: 0; background: var(--navy-950); flex-direction: column; align-items: flex-start; padding: 18px 24px 24px; gap: 16px; border-bottom: 1px solid rgba(255, 255, 255, 0.1); }
-    .nav-links.open { display: flex; }
-    .project-grid, .skills-grid, .form-row { grid-template-columns: 1fr; }
-    .hero { padding: 112px 0 68px; }
-    section { padding: 64px 0; }
-    .contact-info-card, .contact-form-card { padding: 24px; }
+    @media (max-width: 680px) {
+      .menu-toggle {
+        display: inline-flex;
+      }
+
+      .nav-links {
+        position: absolute;
+        top: 72px;
+        left: 0;
+        width: 100%;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0;
+        background: var(--navy-950);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        padding: 10px 24px 18px;
+        display: none;
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .nav-links li {
+        width: 100%;
+      }
+
+      .nav-links a {
+        display: block;
+        padding: 11px 0;
+      }
+
+      .hero-stats {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .port-metrics {
+        grid-template-columns: 1fr;
+      }
+
+      .port-actions {
+        flex-direction: column;
+      }
     }
   </style>
 </head>
 <body>
-
-  <!-- NAVBAR -->
-  <header class="navbar" id="navbar">
+  <!-- Navbar -->
+  <header class="navbar">
     <div class="container nav-inner">
-      <a href="#beranda" class="brand" data-scroll="beranda">
-        <span class="brand-badge">S</span>
-        <span>Syahid</span>
+      <a href="#beranda" class="brand">
+        <span class="brand-mark">SAF</span>
+        <span>Syahid Ahmad Fauzan</span>
       </a>
-      <button class="menu-toggle" id="menuToggle" aria-label="Buka menu navigasi">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-          <line x1="3" y1="6" x2="21" y2="6"></line>
-          <line x1="3" y1="12" x2="21" y2="12"></line>
-          <line x1="3" y1="18" x2="21" y2="18"></line>
-        </svg>
-      </button>
+      <button class="menu-toggle" id="menuToggle" aria-label="Buka menu navigasi" aria-expanded="false">☰</button>
       <ul class="nav-links" id="navLinks">
-        <li><a href="#beranda" data-scroll="beranda" class="active">Beranda</a></li>
-        <li><a href="#tentang" data-scroll="tentang">Tentang</a></li>
-        <li><a href="#pengalaman" data-scroll="pengalaman">Pengalaman</a></li>
-        <li><a href="#portofolio" data-scroll="portofolio">Portofolio</a></li>
-        <li><a href="#keahlian" data-scroll="keahlian">Keahlian</a></li>
-        <li><a href="#kontak" data-scroll="kontak" class="nav-cta">Kontak</a></li>
+        <li><a href="#tentang">Tentang Saya</a></li>
+        <li><a href="#pengalaman">Pengalaman</a></li>
+        <li><a href="#portofolio">Portofolio</a></li>
+        <li><a href="#kontak" class="nav-cta">Kontak</a></li>
       </ul>
     </div>
   </header>
 
-  <!-- HERO -->
+  <!-- Hero -->
   <section class="hero" id="beranda">
     <div class="container hero-grid">
       <div>
-        <div class="hero-pill">
-          <span class="dot"></span>
-          <span>S1 Manajemen &middot; Semester 3</span>
-        </div>
-        <h1>Halo, saya <span>Syahid</span>.</h1>
-        <p class="hero-role">Undergraduate Management Student | Business Strategy, Consumer Insights &amp; Teaching Enthusiast</p>
+        <div class="hero-badge">Mahasiswa Manajemen • Kelas Excellence • Beasiswa 50%</div>
+        <h1>Syahid Ahmad Fauzan</h1>
+        <p class="hero-tagline">Terus Belajar, Terus Berkembang, dan Menciptakan Dampak.</p>
         <p class="hero-desc">
-          Menghubungkan kerangka manajemen strategis, riset kualitatif lapangan, dan pengalaman nyata di dunia pendidikan serta layanan untuk memahami perilaku konsumen, dinamika organisasi, dan pengembangan komunitas.
+          Mahasiswa Manajemen MNC University dengan minat di bidang <strong>business development</strong>,
+          <strong>leadership</strong>, <strong>human resource management</strong>, dan <strong>entrepreneurship</strong>.
+          Berpengalaman dalam pengajaran, kepemimpinan organisasi, kemitraan komunitas, serta evaluasi layanan lintas sektor.
         </p>
         <div class="hero-actions">
-          <a href="#portofolio" class="btn btn-primary" data-scroll="portofolio">
-            Lihat Portofolio
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <line x1="5" y1="12" x2="19" y2="12"></line>
-              <polyline points="12 5 19 12 12 19"></polyline>
+          <a href="#portofolio" class="btn btn-primary">Lihat Portofolio</a>
+          <a href="#kontak" class="btn btn-outline-light">Hubungi Saya</a>
+        </div>
+        <div class="hero-stats">
+          <div>
+            <div class="stat-num">±2 Thn</div>
+            <div class="stat-label">Pengalaman Mengajar di Merauke</div>
+          </div>
+          <div>
+            <div class="stat-num">4+</div>
+            <div class="stat-label">Peran Kepemimpinan &amp; Organisasi</div>
+          </div>
+          <div>
+            <div class="stat-num">6 PDF</div>
+            <div class="stat-label">Karya Riset &amp; Analisis Bisnis</div>
+          </div>
+        </div>
+        <div class="hero-socials" aria-label="Tautan sosial dan kontak cepat">
+          <a href="mailto:syahidfauzan15@gmail.com" class="social-pill" aria-label="Email Syahid Ahmad Fauzan">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2" y="4" width="20" height="16" rx="2"/>
+              <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
             </svg>
+            <span>Email</span>
           </a>
-          <a href="#kontak" class="btn btn-outline-light" data-scroll="kontak">Hubungi Saya</a>
-          <!-- OPSIONAL: Jika sudah mengunggah cv-syahid.pdf ke repositori GitHub yang sama, hapus tanda komentar di bawah ini -->
-          <!--
-          <a href="./cv-syahid.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-outline-light">
-            Unduh CV (PDF)
+          <a href="https://www.linkedin.com/in/syahid-ahmad-fauzan-62aaa0427/" target="_blank" rel="noopener noreferrer" class="social-pill" aria-label="LinkedIn Syahid Ahmad Fauzan">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M19 3A2 2 0 0 1 21 5v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+            </svg>
+            <span>LinkedIn</span>
           </a>
-          -->
+          <a href="https://www.instagram.com/fauzansaf_/" target="_blank" rel="noopener noreferrer" class="social-pill" aria-label="Instagram fauzansaf_">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+            </svg>
+            <span>@fauzansaf_</span>
+          </a>
+          <a href="https://github.com/Syahid-Ahmad-Fauzan" target="_blank" rel="noopener noreferrer" class="social-pill" aria-label="GitHub Syahid Ahmad Fauzan">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"/>
+            </svg>
+            <span>GitHub</span>
+          </a>
         </div>
       </div>
 
-      <aside class="hero-card" aria-label="Ringkasan Profil">
-        <div class="avatar-row">
-          <!-- OPSIONAL: Jika sudah mengunggah foto-profil.jpg ke repositori GitHub yang sama, ganti huruf S dengan: <img src="./foto-profil.jpg" alt="Foto Profil Syahid"> -->
-          <div class="avatar-monogram">S</div>
-          <div class="avatar-meta">
-            <strong>Syahid</strong>
-            <span>Strategi Bisnis &middot; Riset &middot; Edukasi</span>
+      <div class="profile-wrap">
+        <div class="profile-card">
+          <div class="profile-frame">
+            <img
+              src="./profile.png"
+              alt="Foto profil Syahid Ahmad Fauzan"
+              onerror="this.onerror=null;this.src='data:image/svg+xml;charset=UTF-8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 400 500%22%3E%3Crect width=%22400%22 height=%22500%22 fill=%22%23112954%22/%3E%3Ccircle cx=%22200%22 cy=%22195%22 r=%2274%22 fill=%22%231b3b73%22/%3E%3Cpath d=%22M85 430c18-76 62-118 115-118s97 42 115 118%22 fill=%22%231b3b73%22/%3E%3Ctext x=%22200%22 y=%22212%22 text-anchor=%22middle%22 fill=%22%2338bdf8%22 font-family=%22Arial,sans-serif%22 font-size=%2242%22 font-weight=%22bold%22%3ESAF%3C/text%3E%3C/svg%3E';"
+            />
+          </div>
+          <div class="profile-caption">
+            <div>
+              <strong>Syahid Ahmad Fauzan</strong>
+              <span>MNC University • Manajemen</span>
+            </div>
+            <div class="status-dot">Aktif</div>
           </div>
         </div>
-        <div class="stat-grid">
-          <div class="stat-item">
-            <div class="val">2 Thn</div>
-            <div class="lbl">Pengalaman Mengajar</div>
-          </div>
-          <div class="stat-item">
-            <div class="val">2 Riset</div>
-            <div class="lbl">Studi Kualitatif (Target Sinta 3)</div>
-          </div>
-          <div class="stat-item">
-            <div class="val">6+</div>
-            <div class="lbl">Kajian Industri &amp; Perusahaan</div>
-          </div>
-          <div class="stat-item">
-            <div class="val">2029</div>
-            <div class="lbl">Target Lulus &amp; Karier Sektor Publik</div>
-          </div>
-        </div>
-      </aside>
+      </div>
     </div>
   </section>
 
-  <!-- TENTANG -->
+  <!-- Tentang Saya -->
   <section id="tentang">
     <div class="container">
-      <div class="section-header">
-        <span class="eyebrow">Profil Singkat</span>
-        <h2 class="section-title">Tentang Saya</h2>
-        <p class="section-subtitle">Perpaduan perspektif akademis manajemen dengan pengalaman praktis di lapangan.</p>
+      <div class="section-head">
+        <span class="section-kicker">Profil</span>
+        <h2>Tentang Saya – Syahid Ahmad Fauzan</h2>
+        <p>Mengenal latar belakang pendidikan, pengalaman lintas bidang, dan semangat pengembangan diri.</p>
       </div>
 
       <div class="about-grid">
-        <div class="about-text">
+        <div class="card about-story">
           <p>
-            Saya adalah mahasiswa semester 3 Program Studi S1 Manajemen yang mendalami manajemen strategis, perilaku konsumen, manajemen keuangan, serta sistem informasi manajemen. Saya tertarik membedah persoalan bisnis dan organisasi menggunakan pendekatan kualitatif yang membumi&mdash;mulai dari studi kasus UMKM hingga fenomenologi perilaku konsumen.
+            Saya adalah mahasiswa Manajemen di <strong>MNC University</strong> kelas <strong>Excellence</strong> dan penerima
+            <strong>beasiswa 50%</strong>. Saya memiliki ketertarikan pada bidang <em>business development</em>,
+            <em>leadership</em>, <em>human resource management</em>, dan <em>entrepreneurship</em>.
           </p>
           <p>
-            Sebelum dan selama kuliah, saya membangun fondasi kerja lintas peran: dua tahun mengajar di MTs Santri Perbatasan Timur Merauke, pengalaman operasional di bidang <em>direct selling</em> dan <em>housekeeping</em>, mengevaluasi mutu layanan sebagai <em>Mystery Shopper</em>, serta aktif mengelola kemitraan di Zeekend Community.
+            Saya memiliki pengalaman sebagai pengajar di <strong>Santri Perbatasan Timur Junior Boarding School, Merauke</strong>,
+            selama kurang lebih dua tahun. Pengalaman tersebut membentuk kemampuan komunikasi, kepemimpinan, kedisiplinan,
+            dan pengembangan individu.
           </p>
           <p>
-            Ke depan, saya menargetkan kelulusan pada 2029 dan berkontribusi di sektor pelayanan publik sebagai Aparatur Sipil Negara (ASN / CPNS) pada kementerian atau lembaga pemerintah pusat.
+            Dalam organisasi, saya pernah mengemban beberapa posisi kepemimpinan di <strong>MNC Future Leader Scholarship (MFLS)</strong>,
+            termasuk <em>Head of Event Division</em> dan <em>Head of Human Resources &amp; Public Relations</em>. Di
+            <strong>Campuslife</strong> menjadi staff dari <em>Skills &amp; Career</em>. Saat ini, saya aktif sebagai
+            <strong>Staff of Business Partnership</strong> di <strong>Zeekend Community</strong>, dengan tanggung jawab
+            pengembangan <em>merchandise</em> dan administrasi surat-menyurat.
           </p>
+          <p>
+            Di dunia kerja, saya memiliki pengalaman di bidang wirausaha, <em>housekeeping</em> dan agen properti, serta saat ini
+            menjalani pekerjaan sebagai <strong>Mystery Shopper</strong>.
+          </p>
+          <p>
+            Saya senang mengeksplorasi hal baru, mengembangkan kemampuan, dan memperoleh pengalaman lintas bidang sebagai bekal
+            untuk menjadi individu yang adaptif, kompeten, dan profesional.
+          </p>
+          <div class="about-quote">
+            “Terus Belajar, Terus Berkembang, dan Menciptakan Dampak.”
+          </div>
         </div>
 
-        <div class="pillar-list">
-          <div class="pillar-card">
-            <h3>Riset Kualitatif &amp; Lapangan</h3>
-            <p>Merancang studi kasus dan fenomenologi dengan panduan wawancara yang ramah dan mudah dipahami informan.</p>
+        <aside class="about-side">
+          <div class="card info-box">
+            <h3>Ringkasan Profil</h3>
+            <ul class="info-list">
+              <li>
+                <span class="info-label">Pendidikan</span>
+                <span class="info-value">S1 Manajemen (Kelas Excellence) — MNC University</span>
+              </li>
+              <li>
+                <span class="info-label">Beasiswa</span>
+                <span class="info-value">Penerima Beasiswa 50% MNC University</span>
+              </li>
+              <li>
+                <span class="info-label">Peran Aktif</span>
+                <span class="info-value">Staff of Business Partnership, Zeekend Community &amp; Mystery Shopper</span>
+              </li>
+              <li>
+                <span class="info-label">Rekam Jejak Pengabdian</span>
+                <span class="info-value">Pengajar ±2 Tahun — Santri Perbatasan Timur Junior Boarding School, Merauke</span>
+              </li>
+            </ul>
           </div>
-          <div class="pillar-card">
-            <h3>Analisis Strategis Terstruktur</h3>
-            <p>Mengevaluasi perusahaan dan rantai pasok melalui kerangka SWOT, PESTEL, Porter, Ansoff, VRIO, IE Matrix, dan Value Chain.</p>
+
+          <div class="card info-box">
+            <h3>Bidang Ketertarikan Utama</h3>
+            <div class="interest-grid">
+              <div class="interest-chip">Business Development</div>
+              <div class="interest-chip">Leadership</div>
+              <div class="interest-chip">HR Management</div>
+              <div class="interest-chip">Entrepreneurship</div>
+            </div>
           </div>
-          <div class="pillar-card">
-            <h3>Komunikasi &amp; Pedagogi</h3>
-            <p>Terbiasa menyederhanakan konsep kompleks menjadi materi yang jelas bagi siswa, komunitas pemuda, maupun mitra organisasi.</p>
-          </div>
-        </div>
+        </aside>
       </div>
     </div>
   </section>
 
-  <!-- PENGALAMAN -->
-  <section id="pengalaman" class="section-alt">
+  <!-- Pengalaman & Peran Aktif -->
+  <section id="pengalaman" class="exp-section">
     <div class="container">
-      <div class="section-header">
-        <span class="eyebrow">Rekam Jejak</span>
-        <h2 class="section-title">Pengalaman &amp; Peran Aktif</h2>
-        <p class="section-subtitle">Peran organisasi, evaluasi layanan, pendidikan, dan pengalaman operasional lapangan.</p>
+      <div class="section-head">
+        <span class="section-kicker">Rekam Jejak</span>
+        <h2>Pengalaman &amp; Peran Aktif</h2>
+        <p>Peran saat ini, pengalaman kepemimpinan organisasi, pengabdian mengajar, dan aktivitas profesional lintas bidang.</p>
       </div>
 
-      <div class="timeline">
-        <article class="tl-item">
-          <div class="tl-head">
-            <h3 class="tl-role">Staff of Business Partnership</h3>
-            <span class="tl-badge">Aktif</span>
+      <div class="tabs" role="tablist" aria-label="Kategori Pengalaman">
+        <button class="tab-btn active" role="tab" aria-selected="true" data-tab="aktif">Peran Aktif</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="organisasi">Organisasi &amp; Kepemimpinan</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="kerja">Kerja &amp; Pengajaran</button>
+      </div>
+
+      <!-- Tab: Peran Aktif -->
+      <div class="tab-panel active" id="tab-aktif" role="tabpanel">
+        <article class="exp-card">
+          <div class="exp-top">
+            <span class="exp-badge badge-active">Aktif Saat Ini</span>
           </div>
-          <div class="tl-org">Zeekend (Zeekend Community)</div>
-          <p class="tl-desc">
-            Menangani penjajakan kemitraan organisasi dan inisiatif komunitas pemuda, termasuk penyusunan <em>Term of Reference</em> (ToR) dan surat undangan kolaborasi bersama Youth Rangers, serta koordinasi materi visual dan merchandise komunitas.
-          </p>
+          <h3>Staff of Business Partnership</h3>
+          <div class="exp-org">Zeekend Community</div>
+          <p>Bertanggung jawab dalam pengembangan <em>merchandise</em> komunitas serta pengelolaan administrasi surat-menyurat untuk mendukung kemitraan organisasi.</p>
         </article>
 
-        <article class="tl-item">
-          <div class="tl-head">
-            <h3 class="tl-role">Mystery Shopper</h3>
-            <span class="tl-badge">Aktif</span>
+        <article class="exp-card">
+          <div class="exp-top">
+            <span class="exp-badge badge-active">Aktif Saat Ini</span>
           </div>
-          <div class="tl-org">Evaluasi Kualitas Layanan Pelanggan</div>
-          <p class="tl-desc">
-            Melakukan observasi dan penilaian objektif terhadap pengalaman pelanggan, kepatuhan standar pelayanan, serta efektivitas komunikasi staf lini depan di berbagai titik layanan.
-          </p>
+          <h3>Mystery Shopper</h3>
+          <div class="exp-org">Evaluasi Layanan &amp; Pengalaman Pelanggan</div>
+          <p>Menjalani pekerjaan evaluasi kualitas layanan secara objektif di lapangan untuk mengidentifikasi standar pelayanan dan peluang peningkatan pengalaman pelanggan.</p>
         </article>
 
-        <article class="tl-item">
-          <div class="tl-head">
-            <h3 class="tl-role">Tenaga Pengajar</h3>
-            <span class="tl-badge">2 Tahun</span>
+        <article class="exp-card">
+          <div class="exp-top">
+            <span class="exp-badge badge-active">Aktif Saat Ini</span>
           </div>
-          <div class="tl-org">MTs Santri Perbatasan Timur Merauke</div>
-          <p class="tl-desc">
-            Mengajar dan mendampingi proses belajar siswa di wilayah perbatasan timur Indonesia. Mengasah kepekaan sosial, manajemen kelas, dan kemampuan menyampaikan materi secara terstruktur dan mudah dipahami.
-          </p>
+          <h3>Mahasiswa Manajemen (Kelas Excellence)</h3>
+          <div class="exp-org">MNC University — Penerima Beasiswa 50%</div>
+          <p>Menempuh studi di bidang Manajemen dengan fokus kajian manajemen keuangan, strategik, perubahan organisasi, dan rantai pasok.</p>
+        </article>
+      </div>
+
+      <!-- Tab: Organisasi & Kepemimpinan -->
+      <div class="tab-panel" id="tab-organisasi" role="tabpanel">
+        <article class="exp-card">
+          <div class="exp-top">
+            <span class="exp-badge badge-org">Kepemimpinan</span>
+          </div>
+          <h3>Head of Event Division</h3>
+          <div class="exp-org">MNC Future Leader Scholarship (MFLS)</div>
+          <p>Memimpin perencanaan, koordinasi tim, dan pelaksanaan agenda kegiatan penerima beasiswa agar berjalan terstruktur dan berdampak.</p>
         </article>
 
-        <article class="tl-item">
-          <div class="tl-head">
-            <h3 class="tl-role">Direct Selling &amp; Operasional Housekeeping</h3>
-            <span class="tl-badge">Pengalaman Lapangan</span>
+        <article class="exp-card">
+          <div class="exp-top">
+            <span class="exp-badge badge-org">Kepemimpinan</span>
           </div>
-          <div class="tl-org">Penjualan Langsung (3 Bulan) &amp; Operasional Layanan</div>
-          <p class="tl-desc">
-            Terjun langsung dalam interaksi konsumen, pengenalan nilai produk, serta penerapan disiplin standar kebersihan dan efisiensi alur kerja harian.
-          </p>
+          <h3>Head of Human Resources &amp; Public Relations</h3>
+          <div class="exp-org">MNC Future Leader Scholarship (MFLS)</div>
+          <p>Mengelola pengembangan internal sumber daya manusia organisasi sekaligus menjaga komunikasi dan citra eksternal MFLS.</p>
+        </article>
+
+        <article class="exp-card">
+          <div class="exp-top">
+            <span class="exp-badge badge-org">Organisasi</span>
+          </div>
+          <h3>Staff of Skills &amp; Career</h3>
+          <div class="exp-org">Campuslife</div>
+          <p>Berperan dalam program pengembangan keterampilan dan kesiapan karier mahasiswa melalui aktivitas organisasi kampus.</p>
+        </article>
+
+        <article class="exp-card">
+          <div class="exp-top">
+            <span class="exp-badge badge-active">Aktif Saat Ini</span>
+          </div>
+          <h3>Staff of Business Partnership</h3>
+          <div class="exp-org">Zeekend Community</div>
+          <p>Menangani pengembangan <em>merchandise</em> serta administrasi surat-menyurat dalam mendukung inisiatif kolaborasi dan kemitraan komunitas.</p>
+        </article>
+      </div>
+
+      <!-- Tab: Kerja & Pengajaran -->
+      <div class="tab-panel" id="tab-kerja" role="tabpanel">
+        <article class="exp-card">
+          <div class="exp-top">
+            <span class="exp-badge badge-edu">±2 Tahun</span>
+          </div>
+          <h3>Pengajar</h3>
+          <div class="exp-org">Santri Perbatasan Timur Junior Boarding School, Merauke</div>
+          <p>Mengajar dan mendampingi santri selama kurang lebih dua tahun; mengasah kemampuan komunikasi, kepemimpinan, kedisiplinan, dan pengembangan individu.</p>
+        </article>
+
+        <article class="exp-card">
+          <div class="exp-top">
+            <span class="exp-badge badge-active">Aktif Saat Ini</span>
+          </div>
+          <h3>Mystery Shopper</h3>
+          <div class="exp-org">Pekerjaan Profesional</div>
+          <p>Menjalankan evaluasi mutu layanan dan pengamatan operasional secara teliti sesuai parameter penilaian yang ditetapkan.</p>
+        </article>
+
+        <article class="exp-card">
+          <div class="exp-top">
+            <span class="exp-badge badge-work">Pengalaman Kerja</span>
+          </div>
+          <h3>Wirausaha</h3>
+          <div class="exp-org">Pengalaman Mandiri</div>
+          <p>Terjun langsung dalam praktik kewirausahaan untuk memahami pengelolaan usaha, pelayanan pelanggan, dan pengambilan keputusan bisnis.</p>
+        </article>
+
+        <article class="exp-card">
+          <div class="exp-top">
+            <span class="exp-badge badge-work">Pengalaman Kerja</span>
+          </div>
+          <h3>Housekeeping &amp; Agen Properti</h3>
+          <div class="exp-org">Operasional &amp; Penjualan</div>
+          <p>Memperoleh pengalaman lintas bidang dalam menjaga standar kerapian serta kedisiplinan operasional (<em>housekeeping</em>) dan komunikasi pemasaran transaksi properti.</p>
         </article>
       </div>
     </div>
   </section>
 
-  <!-- PORTOFOLIO -->
+  <!-- Portofolio -->
   <section id="portofolio">
     <div class="container">
-      <div class="section-header">
-        <span class="eyebrow">Karya &amp; Kajian</span>
-        <h2 class="section-title">Riset &amp; Portofolio</h2>
-        <p class="section-subtitle">Pilihan proyek riset kualitatif, analisis strategis industri, dan inisiatif komunitas. Klik detail untuk melihat ringkasan metodologi.</p>
+      <div class="section-head">
+        <span class="section-kicker">Portofolio Akademik &amp; Riset</span>
+        <h2>Karya Analisis Bisnis &amp; Manajemen</h2>
+        <p>Enam dokumen studi kasus, analisis keuangan, strategi bisnis, rantai pasok, dan manajemen perubahan yang dapat dibuka langsung dalam format PDF.</p>
       </div>
 
-      <div class="filter-bar" role="tablist" aria-label="Filter kategori portofolio">
-        <button class="filter-btn active" data-filter="all">Semua</button>
-        <button class="filter-btn" data-filter="riset">Riset Kualitatif</button>
-        <button class="filter-btn" data-filter="strategi">Kajian Strategi &amp; Industri</button>
-        <button class="filter-btn" data-filter="komunitas">Komunitas &amp; Desain</button>
+      <div class="filter-bar" role="group" aria-label="Filter Portofolio">
+        <button class="filter-btn active" data-filter="all">Semua (6)</button>
+        <button class="filter-btn" data-filter="keuangan">Keuangan</button>
+        <button class="filter-btn" data-filter="strategi">Strategi</button>
+        <button class="filter-btn" data-filter="scm">Rantai Pasok</button>
+        <button class="filter-btn" data-filter="perubahan">Perubahan &amp; Sosial</button>
       </div>
 
-      <div class="project-grid" id="projectGrid">
-        <!-- Project 1 -->
-        <article class="project-card" data-category="riset">
-          <span class="project-cat">Riset Kualitatif &middot; Studi Kasus</span>
-          <h3>Strategi Adaptasi UMKM Sekitar Stasiun Pondok Rajeg</h3>
-          <p>Mengkaji bagaimana UMKM lokal di Cibinong, Kabupaten Bogor merespons reaktivasi layanan KRL Stasiun Pondok Rajeg sejak 2024. Target publikasi jurnal Sinta 3.</p>
-          <div class="tag-row">
-            <span class="tag">Studi Kasus</span>
-            <span class="tag">10 Informan</span>
-            <span class="tag">UMKM</span>
+      <div class="portfolio-grid" id="portfolioGrid">
+        <!-- 1. Mayora -->
+        <article class="card port-card" data-category="keuangan">
+          <div class="port-meta">
+            <span class="port-cat">Keuangan</span>
+            <span class="port-type">Laporan Kelompok • 13 Hal</span>
           </div>
-          <button class="btn-detail" data-project="pondok-rajeg">
-            Lihat Detail <span>&rarr;</span>
-          </button>
+          <h3>Analisis Laporan Keuangan PT Mayora Indah Tbk (2023–2025)</h3>
+          <div class="port-course">Manajemen Keuangan • MNC University (2026)</div>
+          <p class="port-desc">
+            Identifikasi Neraca, Laba Rugi, dan Arus Kas tiga tahun beserta analisis kualitas laba (CFO/Laba Bersih), likuiditas, solvabilitas, dan profitabilitas.
+          </p>
+          <div class="port-metrics">
+            <div class="metric-pill">
+              <strong>Rp38,68 T</strong>
+              <span>Penjualan Bersih 2025</span>
+            </div>
+            <div class="metric-pill">
+              <strong>1,21x | Rp2,69 T</strong>
+              <span>CFO/NI &amp; FCF 2025</span>
+            </div>
+          </div>
+          <div class="port-actions">
+            <button class="btn btn-soft" data-modal="mayora">Lihat Ringkasan</button>
+            <a class="btn btn-navy" href="./Kelompok2_LaporanKeuanganPTMayoraIndahTbk.pdf" target="_blank" rel="noopener">Buka PDF</a>
+          </div>
         </article>
 
-        <!-- Project 2 -->
-        <article class="project-card" data-category="riset">
-          <span class="project-cat">Riset Kualitatif &middot; Fenomenologi</span>
-          <h3>Pilihan Konsumen Kafe Jus Modern di Modernland</h3>
-          <p>Studi fenomenologi mengenai alasan konsumen memilih kafe jus modern di tengah dominasi ritel kopi (Jus Antara vs Kopi Kenangan) di Kota Tangerang. Target Sinta 3.</p>
-          <div class="tag-row">
-            <span class="tag">Fenomenologi</span>
-            <span class="tag">12 Informan</span>
-            <span class="tag">Consumer Insights</span>
+        <!-- 2. Indolakto -->
+        <article class="card port-card" data-category="perubahan">
+          <div class="port-meta">
+            <span class="port-cat">Perubahan &amp; Sosial</span>
+            <span class="port-type">Studi Kasus • 2 Hal</span>
           </div>
-          <button class="btn-detail" data-project="modernland-jus">
-            Lihat Detail <span>&rarr;</span>
-          </button>
+          <h3>Perubahan Teknologi &amp; Organisasi PT Indolakto Cicurug 3</h3>
+          <div class="port-course">Manajemen Perubahan • MNC University</div>
+          <p class="port-desc">
+            Pemetaan lima tahap siklus perubahan dari padat karya ke padat modal akibat adopsi mesin susu otomatis dan sistem STV di pabrik Cicurug 3, Sukabumi.
+          </p>
+          <div class="port-metrics">
+            <div class="metric-pill">
+              <strong>104.000/jam</strong>
+              <span>Kapasitas 4 Mesin Susu</span>
+            </div>
+            <div class="metric-pill">
+              <strong>±180 Orang</strong>
+              <span>Struktur Lean (&gt;60% Efisien)</span>
+            </div>
+          </div>
+          <div class="port-actions">
+            <button class="btn btn-soft" data-modal="indolakto">Lihat Ringkasan</button>
+            <a class="btn btn-navy" href="./Manajemen%20Perubahan_PT%20Indolakto.pdf" target="_blank" rel="noopener">Buka PDF</a>
+          </div>
         </article>
 
-        <!-- Project 3 -->
-        <article class="project-card" data-category="strategi">
-          <span class="project-cat">Kajian Operasi &amp; Rantai Pasok</span>
-          <h3>Pemetaan Rantai Pasok PT Indolakto (Cicurug 3)</h3>
-          <p>Analisis 11 tahap operasi internal, otomasi STV, kapasitas 4 lini susu (104.000 unit/jam), efisiensi tenaga kerja, serta alur penanganan produk reject secara sirkular.</p>
-          <div class="tag-row">
-            <span class="tag">Supply Chain</span>
-            <span class="tag">Otomasi STV</span>
-            <span class="tag">Ekonomi Sirkular</span>
+        <!-- 3. Kanky -->
+        <article class="card port-card" data-category="strategi">
+          <div class="port-meta">
+            <span class="port-cat">Strategi</span>
+            <span class="port-type">Analisis Strategik • 2 Hal</span>
           </div>
-          <button class="btn-detail" data-project="indolakto">
-            Lihat Detail <span>&rarr;</span>
-          </button>
+          <h3>Strategi Generik &amp; Pertumbuhan Bisnis Sepatu KANKY</h3>
+          <div class="port-course">Manajemen Strategik • MNC University</div>
+          <p class="port-desc">
+            Evaluasi posisi kompetitif Porter (Best Value) dan pemetaan tangga risiko Ansoff hingga ekspansi produk Kanky Basket × IBL 2026 serta Kanky NXT.
+          </p>
+          <div class="port-metrics">
+            <div class="metric-pill">
+              <strong>Best Value</strong>
+              <span>Cost Leadership Tipe 2</span>
+            </div>
+            <div class="metric-pill">
+              <strong>30k–60k/bln</strong>
+              <span>Kapasitas Pabrik Surabaya</span>
+            </div>
+          </div>
+          <div class="port-actions">
+            <button class="btn btn-soft" data-modal="kanky">Lihat Ringkasan</button>
+            <a class="btn btn-navy" href="./Manajemen%20Strategik_Strategik%20Generik.pdf" target="_blank" rel="noopener">Buka PDF</a>
+          </div>
         </article>
 
-        <!-- Project 4 -->
-        <article class="project-card" data-category="strategi">
-          <span class="project-cat">Kajian Operasi &amp; Sistem Informasi</span>
-          <h3>Operasi &amp; SIM PT Amerta Indah Otsuka</h3>
-          <p>Kajian pabrik Cicurug, Sukabumi (Pocari Sweat, ION Water, SOYJOY, Oronamin C, Fibe-Mini), mencakup aseptic filling, blow molding, daur ulang reject, dan pemetaan SIM.</p>
-          <div class="tag-row">
-            <span class="tag">Aseptic Filling</span>
-            <span class="tag">ERP / MES / MIS</span>
-            <span class="tag">Daur Ulang</span>
+        <!-- 4. SCM Forecasting -->
+        <article class="card port-card" data-category="scm">
+          <div class="port-meta">
+            <span class="port-cat">Rantai Pasok</span>
+            <span class="port-type">Analisis Kuantitatif • 1 Hal</span>
           </div>
-          <button class="btn-detail" data-project="otsuka">
-            Lihat Detail <span>&rarr;</span>
-          </button>
+          <h3>Peramalan Permintaan: Moving Average vs Exponential Smoothing</h3>
+          <div class="port-course">Manajemen Rantai Pasok • MNC University</div>
+          <p class="port-desc">
+            Perbandingan akurasi peramalan permintaan Jan–Agu menggunakan MAD antara Moving Average 3-periode dan Exponential Smoothing (α = 0,30) serta rencana beli.
+          </p>
+          <div class="port-metrics">
+            <div class="metric-pill">
+              <strong>MAD 15,67</strong>
+              <span>MA-3 Lebih Akurat (&lt;21,17)</span>
+            </div>
+            <div class="metric-pill">
+              <strong>≈ 89 Unit</strong>
+              <span>Rencana Pembelian Sep</span>
+            </div>
+          </div>
+          <div class="port-actions">
+            <button class="btn btn-soft" data-modal="scm-forecast">Lihat Ringkasan</button>
+            <a class="btn btn-navy" href="./Supply%20Chain%20Management.pdf" target="_blank" rel="noopener">Buka PDF</a>
+          </div>
         </article>
 
-        <!-- Project 5 -->
-        <article class="project-card" data-category="strategi">
-          <span class="project-cat">Manajemen Strategis</span>
-          <h3>Kajian Strategis Korporasi &amp; Merek Lokal</h3>
-          <p>Serangkaian analisis strategis perkuliahan atas PT Mayora Indah Tbk (MYOR), Cinema XXI, Priangan TV, dan Kanky Footwear menggunakan kerangka manajemen strategis.</p>
-          <div class="tag-row">
-            <span class="tag">SWOT / PESTEL</span>
-            <span class="tag">VRIO</span>
-            <span class="tag">IE Matrix</span>
+        <!-- 5. SCM EOQ MOQ -->
+        <article class="card port-card" data-category="scm">
+          <div class="port-meta">
+            <span class="port-cat">Rantai Pasok</span>
+            <span class="port-type">Simulasi Pengadaan • 1 Hal</span>
           </div>
-          <button class="btn-detail" data-project="strategi-korporasi">
-            Lihat Detail <span>&rarr;</span>
-          </button>
+          <h3>Simulasi Pengadaan PT Prima Distribusi: EOQ, SS, ROP &amp; MOQ</h3>
+          <div class="port-course">Manajemen Rantai Pasok • MNC University</div>
+          <p class="port-desc">
+            Perhitungan ukuran pesanan ekonomis, stok pengaman, titik pemesanan ulang, dan perbandingan biaya relevan tahunan antara skema EOQ dan batas MOQ supplier.
+          </p>
+          <div class="port-metrics">
+            <div class="metric-pill">
+              <strong>1.342 Unit</strong>
+              <span>EOQ (ROP: 401 Unit)</span>
+            </div>
+            <div class="metric-pill">
+              <strong>Rp5,37 Jt/thn</strong>
+              <span>Hemat ±Rp30rb vs MOQ</span>
+            </div>
+          </div>
+          <div class="port-actions">
+            <button class="btn btn-soft" data-modal="scm-eoq">Lihat Ringkasan</button>
+            <a class="btn btn-navy" href="./Supply%20Chain%20Management-P5.pdf" target="_blank" rel="noopener">Buka PDF</a>
+          </div>
         </article>
 
-        <!-- Project 6 -->
-        <article class="project-card" data-category="komunitas">
-          <span class="project-cat">Komunitas &amp; Kemitraan</span>
-          <h3>Program Koalisi Pemuda &amp; Merchandise Zeekend</h3>
-          <p>Penyusunan dokumen ToR dan undangan kolaborasi Youth Rangers serta pengembangan konsep visual merchandise komunitas (tote bag, stiker vinyl A3, pena kustom) via Canva.</p>
-          <div class="tag-row">
-            <span class="tag">Partnership</span>
-            <span class="tag">ToR</span>
-            <span class="tag">Canva</span>
+        <!-- 6. Resistensi Gen Z -->
+        <article class="card port-card" data-category="perubahan">
+          <div class="port-meta">
+            <span class="port-cat">Perubahan &amp; Sosial</span>
+            <span class="port-type">Esai Analisis • 2 Hal</span>
           </div>
-          <button class="btn-detail" data-project="zeekend-merch">
-            Lihat Detail <span>&rarr;</span>
-          </button>
+          <h3>Dari Depresi Menuju Resistensi Gen-Z</h3>
+          <div class="port-course">Manajemen Perubahan • MNC University</div>
+          <p class="port-desc">
+            Esai reflektif mengenai akar kecemasan multidimensi Generasi Z serta potensinya bertransformasi menjadi sikap kritis dan gelombang perubahan konstruktif.
+          </p>
+          <div class="port-metrics">
+            <div class="metric-pill">
+              <strong>±60% Gen Z</strong>
+              <span>Cemas Masa Depan (Jakpat)</span>
+            </div>
+            <div class="metric-pill">
+              <strong>Energi Kritis</strong>
+              <span>Arah Perubahan Sosial</span>
+            </div>
+          </div>
+          <div class="port-actions">
+            <button class="btn btn-soft" data-modal="genz">Lihat Ringkasan</button>
+            <a class="btn btn-navy" href="./Manajemen%20Perubahan_Resistensi%20Genz.pdf" target="_blank" rel="noopener">Buka PDF</a>
+          </div>
         </article>
       </div>
     </div>
   </section>
 
-  <!-- KEAHLIAN -->
-  <section id="keahlian" class="section-alt">
+  <!-- Contact / Footer -->
+  <footer class="contact-section" id="kontak">
     <div class="container">
-      <div class="section-header">
-        <span class="eyebrow">Kompetensi</span>
-        <h2 class="section-title">Keahlian &amp; Kerangka Kerja</h2>
-        <p class="section-subtitle">Perangkat analisis bisnis, metode riset lapangan, serta keterampilan komunikasi dan digital.</p>
-      </div>
-
-      <div class="skills-grid">
-        <div class="skill-box">
-          <div class="skill-icon">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <line x1="18" y1="20" x2="18" y2="10"></line>
-              <line x1="12" y1="20" x2="12" y2="4"></line>
-              <line x1="6" y1="20" x2="6" y2="14"></line>
-            </svg>
-          </div>
-          <h3>Strategi &amp; Manajemen</h3>
-          <div class="chip-wrap">
-            <span class="chip">SWOT &amp; PESTEL</span>
-            <span class="chip">Porter&#39;s Generic Strategies</span>
-            <span class="chip">Ansoff Matrix</span>
-            <span class="chip">IFE / EFE &amp; IE Matrix</span>
-            <span class="chip">VRIO</span>
-            <span class="chip">Value Chain</span>
-            <span class="chip">Supply Chain Mapping</span>
-          </div>
-        </div>
-
-        <div class="skill-box">
-          <div class="skill-icon">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="11" cy="11" r="8"></circle>
-              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-            </svg>
-          </div>
-          <h3>Riset &amp; Layanan Konsumen</h3>
-          <div class="chip-wrap">
-            <span class="chip">Riset Kualitatif</span>
-            <span class="chip">Studi Kasus</span>
-            <span class="chip">Fenomenologi</span>
-            <span class="chip">Panduan Wawancara</span>
-            <span class="chip">Consumer Insights</span>
-            <span class="chip">Mystery Shopping</span>
-          </div>
-        </div>
-
-        <div class="skill-box">
-          <div class="skill-icon">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
-              <line x1="8" y1="21" x2="16" y2="21"></line>
-              <line x1="12" y1="17" x2="12" y2="21"></line>
-            </svg>
-          </div>
-          <h3>Digital, Desain &amp; Komunikasi</h3>
-          <div class="chip-wrap">
-            <span class="chip">Pengajaran &amp; Edukasi</span>
-            <span class="chip">Penyusunan ToR</span>
-            <span class="chip">Kemitraan Komunitas</span>
-            <span class="chip">Canva Design</span>
-            <span class="chip">Google Apps Script</span>
-            <span class="chip">GitHub Pages</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- KONTAK -->
-  <section id="kontak">
-    <div class="container">
-      <div class="section-header">
-        <span class="eyebrow">Mari Terhubung</span>
-        <h2 class="section-title">Kontak &amp; Kolaborasi</h2>
-        <p class="section-subtitle">Terbuka untuk diskusi riset, kolaborasi komunitas pemuda, kajian strategi, maupun peluang profesional lainnya.</p>
+      <div class="contact-intro">
+        <span class="contact-kicker">Kontak &amp; Jejaring</span>
+        <h2>Mari Terhubung &amp; Berkolaborasi</h2>
+        <p>
+          Terbuka untuk diskusi seputar <em>business development</em>, kepemimpinan organisasi, pengembangan SDM,
+          riset manajemen, maupun peluang kolaborasi lintas bidang.
+        </p>
       </div>
 
       <div class="contact-grid">
-        <div class="contact-info-card">
-          <h3>Punya ide kolaborasi atau pertanyaan?</h3>
-          <p>Kirimkan pesan langsung melalui formulir di samping. Pesan Anda akan diteruskan secara otomatis dan saya akan berupaya membalas secepat mungkin.</p>
-
-          <div class="info-list">
-            <div class="info-row">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
-                <circle cx="12" cy="10" r="3"></circle>
-              </svg>
-              <span>Jabodetabek, Indonesia</span>
-            </div>
-            <div class="info-row">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
-                <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
-              </svg>
-              <span>S1 Manajemen (Target Lulus 2029)</span>
-            </div>
-            <div class="info-row">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
-                <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
-              </svg>
-              <span>Zeekend Community &amp; Mystery Shopper</span>
-            </div>
+        <!-- Email -->
+        <div class="contact-card">
+          <div class="contact-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="4" width="20" height="16" rx="2"/>
+              <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+            </svg>
           </div>
-
-          <div class="social-row">
-            <a href="https://fauzansaf15-lgtm.github.io" target="_blank" rel="noopener noreferrer" class="social-link">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="12" cy="12" r="10"></circle>
-                <line x1="2" y1="12" x2="22" y2="12"></line>
-                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
-              </svg>
-              GitHub Pages
-            </a>
-            <a href="https://github.com/fauzansaf15-lgtm" target="_blank" rel="noopener noreferrer" class="social-link">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
-              </svg>
-              GitHub
-            </a>
+          <div>
+            <div class="contact-label">Email</div>
+            <div class="contact-value">syahidfauzan15@gmail.com</div>
+          </div>
+          <div class="contact-card-actions">
+            <a href="mailto:syahidfauzan15@gmail.com" class="contact-btn contact-btn-primary">Kirim Email</a>
+            <button type="button" class="contact-btn" id="copyEmailBtn" data-email="syahidfauzan15@gmail.com">Salin</button>
           </div>
         </div>
 
-        <form class="contact-form-card" id="contactForm" novalidate>
-          <div class="form-row">
-            <div class="form-group">
-              <label for="nama">Nama Lengkap</label>
-              <input type="text" id="nama" name="nama" placeholder="Nama Anda" required maxlength="100">
-            </div>
-            <div class="form-group">
-              <label for="email">Alamat Email</label>
-              <input type="email" id="email" name="email" placeholder="nama@email.com" required maxlength="150">
-            </div>
+        <!-- LinkedIn -->
+        <div class="contact-card">
+          <div class="contact-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M19 3A2 2 0 0 1 21 5v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+            </svg>
           </div>
-
-          <div class="form-group">
-            <label for="subjek">Subjek</label>
-            <input type="text" id="subjek" name="subjek" placeholder="Contoh: Undangan Kolaborasi / Diskusi Riset" maxlength="150">
+          <div>
+            <div class="contact-label">LinkedIn</div>
+            <div class="contact-value">Syahid Ahmad Fauzan</div>
           </div>
-
-          <div class="form-group">
-            <label for="pesan">Pesan</label>
-            <textarea id="pesan" name="pesan" placeholder="Tuliskan pesan Anda secara singkat..." required maxlength="3000"></textarea>
+          <div class="contact-card-actions">
+            <a href="https://www.linkedin.com/in/syahid-ahmad-fauzan-62aaa0427/" target="_blank" rel="noopener noreferrer" class="contact-btn contact-btn-primary">Kunjungi Profil</a>
           </div>
+        </div>
 
-          <!-- Honeypot anti-spam -->
-          <div class="hp-field" aria-hidden="true">
-            <label for="website">Kosongkan kolom ini</label>
-            <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+        <!-- Instagram -->
+        <div class="contact-card">
+          <div class="contact-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+            </svg>
           </div>
+          <div>
+            <div class="contact-label">Instagram</div>
+            <div class="contact-value">@fauzansaf_</div>
+          </div>
+          <div class="contact-card-actions">
+            <a href="https://www.instagram.com/fauzansaf_/" target="_blank" rel="noopener noreferrer" class="contact-btn contact-btn-primary">Lihat Instagram</a>
+          </div>
+        </div>
 
-          <button type="submit" class="btn btn-primary" id="submitBtn" style="width:100%;">
-            Kirim Pesan
-          </button>
-
-          <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
-        </form>
+        <!-- GitHub -->
+        <div class="contact-card">
+          <div class="contact-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"/>
+            </svg>
+          </div>
+          <div>
+            <div class="contact-label">GitHub</div>
+            <div class="contact-value">Syahid-Ahmad-Fauzan</div>
+          </div>
+          <div class="contact-card-actions">
+            <a href="https://github.com/Syahid-Ahmad-Fauzan" target="_blank" rel="noopener noreferrer" class="contact-btn">Profil</a>
+            <a href="https://github.com/Syahid-Ahmad-Fauzan/Personal-Website" target="_blank" rel="noopener noreferrer" class="contact-btn">Repositori</a>
+          </div>
+        </div>
       </div>
-    </div>
-  </section>
 
-  <!-- FOOTER -->
-  <footer>
-    <div class="container footer-inner">
-      <span>&copy; 2026 Syahid. Dihosting di GitHub Pages &middot; Backend Google Apps Script.</span>
-      <button type="button" class="back-top" id="backTop">Kembali ke atas &uarr;</button>
+      <div class="footer-bottom">
+        <span>© 2026 Syahid Ahmad Fauzan. Seluruh hak cipta dilindungi.</span>
+        <div class="footer-links">
+          <span>Terus Belajar, Terus Berkembang, dan Menciptakan Dampak.</span>
+        </div>
+      </div>
     </div>
   </footer>
 
-  <!-- MODAL DETAIL PROYEK -->
-  <div class="modal-backdrop" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-    <div class="modal-box">
-      <button type="button" class="modal-close" id="modalClose" aria-label="Tutup">&times;</button>
-      <span class="project-cat" id="modalCategory"></span>
-      <h3 id="modalTitle"></h3>
-      <p id="modalSummary"></p>
-      <div class="modal-section-label">Poin Utama &amp; Metodologi</div>
-      <ul class="modal-list" id="modalPoints"></ul>
-      <div class="modal-section-label">Kerangka / Tools</div>
-      <div class="tag-row" id="modalTags"></div>
+  <!-- Detail Modal -->
+  <div class="modal-backdrop" id="portfolioModal" aria-hidden="true">
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-header">
+        <div>
+          <span class="exp-badge badge-org" id="modalCategory">Kategori</span>
+          <h3 id="modalTitle">Judul Karya</h3>
+        </div>
+        <button class="modal-close" id="modalClose" aria-label="Tutup jendela">×</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+      <div class="modal-footer">
+        <button class="btn btn-soft" id="modalCloseFooter">Tutup</button>
+        <a href="#" target="_blank" rel="noopener" class="btn btn-navy" id="modalPdfLink">Buka File PDF</a>
+      </div>
     </div>
   </div>
 
   <script>
-    (function () {
-      /* =====================================================================
-       * KONFIGURASI ENDPOINT GOOGLE APPS SCRIPT
-       * Ganti teks di bawah dengan URL Web App (/exec) milik Anda dari:
-       * script.google.com -> Deploy -> Manage deployments -> Web app URL
-       * ===================================================================== */
-      const GAS_WEB_APP_URL = 'GANTI_DENGAN_URL_EXEC_APPS_SCRIPT_ANDA';
+    // Mobile Menu
+    const menuToggle = document.getElementById("menuToggle");
+    const navLinks = document.getElementById("navLinks");
+    menuToggle.addEventListener("click", () => {
+      const open = navLinks.classList.toggle("open");
+      menuToggle.setAttribute("aria-expanded", String(open));
+    });
+    navLinks.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
+      });
+    });
 
-      const PROJECTS = {
-        'pondok-rajeg': {
-          category: 'Riset Kualitatif · Studi Kasus',
-          title: 'Strategi Adaptasi UMKM di Sekitar Stasiun Pondok Rajeg dalam Merespons Reaktivasi Layanan KRL: Studi Kasus di Cibinong, Kabupaten Bogor',
-          summary: 'Penelitian lapangan kualitatif yang menargetkan publikasi jurnal terakreditasi Sinta 3. Fokus kajian diarahkan pada dinamika penyesuaian usaha mikro, kecil, dan menengah pasca reaktivasi Stasiun Pondok Rajeg tahun 2024.',
-          points: [
-            'Pendekatan studi kasus dengan rancangan wawancara mendalam yang mudah dipahami pelaku usaha lokal.',
-            'Melibatkan 10 informan lintas perspektif: UMKM eksisting, UMKM pendatang baru, penumpang KRL, dan perangkat lingkungan setempat.',
-            'Mengamati perubahan jam operasional, ragam produk, lokasi, serta pola interaksi dengan komuter.'
-          ],
-          tags: ['Studi Kasus', 'Target Sinta 3', '10 Informan', 'UMKM', 'Cibinong']
-        },
-        'modernland-jus': {
-          category: 'Riset Kualitatif · Fenomenologi',
-          title: 'Mengapa Memilih Jus? Studi Fenomenologi Pilihan Konsumen Kafe Jus Modern di Tengah Dominasi Ritel Kopi di Modernland, Kota Tangerang',
-          summary: 'Riset perilaku konsumen kualitatif (target Sinta 3) yang membedah pengalaman subjektif pembeli ketika memilih antara gerai jus modern (Jus Antara) dan ritel kopi (Kopi Kenangan) yang berlokasi berdekatan.',
-          points: [
-            'Menggunakan pendekatan fenomenologi untuk menggali alasan kesehatan, rasa, harga, hingga konteks sosial pembelian.',
-            'Protokol wawancara dirancang untuk 12 informan: dewasa muda usia 18–24 tahun, orang tua, dan staf kafe.',
-            'Bahasa instrumen disusun agar mengalir alami dan mudah dipahami oleh berbagai kelompok informan.'
-          ],
-          tags: ['Fenomenologi', 'Target Sinta 3', '12 Informan', 'Consumer Behavior', 'Tangerang']
-        },
-        'indolakto': {
-          category: 'Kajian Operasi & Rantai Pasok',
-          title: 'Analisis Operasi & Rantai Pasok PT Indolakto (Cicurug 3, Sukabumi)',
-          summary: 'Kajian akademik manajemen operasi dan rantai pasok dari hulu ke hilir pada fasilitas produksi PT Indolakto Cicurug 3 yang memproduksi Indomilk UHT, susu botol steril, dan Ichi Ocha.',
-          points: [
-            'Memetakan 11 langkah alur proses internal serta pergeseran operasi dari padat karya menuju otomasi padat modal.',
-            'Mencatat utilisasi 4 lini susu berkapasitas 26.000 unit/jam per lini (total 104.000 unit/jam), otomasi STV, serta efisiensi tenaga kerja (sekitar 180 staf dibanding sekitar 500 di pabrik lain).',
-            'Menelusuri ekonomi sirkular penanganan produk reject: dimanfaatkan untuk pakan ternak, budidaya maggot, kompos, serta daur ulang kemasan plastik dan kertas.'
-          ],
-          tags: ['Supply Chain', 'Otomasi STV', 'Manajemen Operasi', 'Ekonomi Sirkular']
-        },
-        'otsuka': {
-          category: 'Kajian Operasi & Sistem Informasi',
-          title: 'Analisis Operasi & SIM PT Amerta Indah Otsuka (Cicurug, Sukabumi)',
-          summary: 'Pemetaan operasi manufaktur dan sistem informasi pabrik Cicurug, Sukabumi yang memproduksi Pocari Sweat, ION Water, SOYJOY, Oronamin C, dan Fibe-Mini.',
-          points: [
-            'Mengkaji sumber air Gunung Salak serta teknologi inti proses produksi meliputi in-house blow molding dan aseptic filling.',
-            'Menelaah mekanisme daur ulang produk reject agar meminimalkan limbah operasional.',
-            'Memetakan integrasi Sistem Informasi Manajemen: TPS, MES, WMS, ERP, MIS, dan DSS beserta alur flowchart/DFD.'
-          ],
-          tags: ['Aseptic Filling', 'Blow Molding', 'ERP / MES / WMS', 'SIM']
-        },
-        'strategi-korporasi': {
-          category: 'Manajemen Strategis',
-          title: 'Rangkaian Kajian Strategis Perusahaan & Industri',
-          summary: 'Kompilasi analisis perkuliahan S1 Manajemen yang mengevaluasi posisi kompetitif dan arah pengembangan sejumlah perusahaan di Indonesia.',
-          points: [
-            'Objek kajian meliputi PT Mayora Indah Tbk (MYOR), Cinema XXI, Priangan TV, dan Kanky Footwear.',
-            'Menilai faktor eksternal dan internal secara sistematis untuk merumuskan alternatif strategi pertumbuhan.',
-            'Mengintegrasikan sudut pandang strategi bisnis, keuangan dasar, serta operasional layanan.'
-          ],
-          tags: ['SWOT', 'PESTEL', 'Porter Generic', 'Ansoff Matrix', 'IFE / EFE', 'IE Matrix', 'VRIO', 'Value Chain']
-        },
-        'zeekend-merch': {
-          category: 'Komunitas & Kemitraan',
-          title: 'Inisiatif Kemitraan Pemuda & Merchandise Zeekend Community',
-          summary: 'Peran sebagai Staff of Business Partnership di Zeekend dalam memperluas jejaring kolaborasi komunitas serta menyiapkan materi pendukung kegiatan.',
-          points: [
-            'Menyusun Term of Reference (ToR) dan surat undangan resmi untuk penjajakan koalisi pemuda bersama Youth Rangers.',
-            'Menyiapkan rancangan layout visual dan mockup merchandise komunitas (tote bag, stiker vinyl die-cut A3, dan pena kustom) menggunakan Canva.',
-            'Menjaga keselarasan pesan visual dan nilai komunitas untuk kebutuhan kolaborasi eksternal.'
-          ],
-          tags: ['Business Partnership', 'ToR', 'Youth Coalition', 'Canva']
-        }
-      };
-
-      // Smooth scrolling
-      function scrollToSection(id) {
-        const el = document.getElementById(id);
-        if (el) {
-          el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }
-      }
-
-      const navLinks = document.getElementById('navLinks');
-      const menuToggle = document.getElementById('menuToggle');
-      const navbar = document.getElementById('navbar');
-
-      document.querySelectorAll('[data-scroll]').forEach(function (link) {
-        link.addEventListener('click', function (e) {
-          e.preventDefault();
-          const targetId = link.getAttribute('data-scroll');
-          scrollToSection(targetId);
-          navLinks.classList.remove('open');
+    // Experience Tabs
+    const tabBtns = document.querySelectorAll(".tab-btn");
+    const tabPanels = document.querySelectorAll(".tab-panel");
+    tabBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const target = btn.dataset.tab;
+        tabBtns.forEach((b) => {
+          b.classList.toggle("active", b === btn);
+          b.setAttribute("aria-selected", String(b === btn));
+        });
+        tabPanels.forEach((panel) => {
+          panel.classList.toggle("active", panel.id === `tab-${target}`);
         });
       });
+    });
 
-      menuToggle.addEventListener('click', function () {
-        navLinks.classList.toggle('open');
-      });
-
-      document.getElementById('backTop').addEventListener('click', function () {
-        scrollToSection('beranda');
-      });
-
-      window.addEventListener('scroll', function () {
-        if (window.scrollY > 24) {
-          navbar.classList.add('scrolled');
-        } else {
-          navbar.classList.remove('scrolled');
-        }
-      });
-
-      // Highlight menu aktif sesuai posisi scroll
-      const sections = document.querySelectorAll('section[id]');
-      const menuAnchors = document.querySelectorAll('.nav-links a[data-scroll]');
-
-      if ('IntersectionObserver' in window) {
-        const observer = new IntersectionObserver(function (entries) {
-          entries.forEach(function (entry) {
-            if (entry.isIntersecting) {
-              const id = entry.target.getAttribute('id');
-              menuAnchors.forEach(function (a) {
-                a.classList.toggle('active', a.getAttribute('data-scroll') === id);
-              });
-            }
-          });
-        }, { rootMargin: '-40% 0px -50% 0px' });
-
-        sections.forEach(function (sec) { observer.observe(sec); });
-      }
-
-      // Filter kartu portofolio
-      const filterBtns = document.querySelectorAll('.filter-btn');
-      const projectCards = document.querySelectorAll('.project-card');
-
-      filterBtns.forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          const cat = btn.getAttribute('data-filter');
-          filterBtns.forEach(function (b) { b.classList.remove('active'); });
-          btn.classList.add('active');
-
-          projectCards.forEach(function (card) {
-            const match = (cat === 'all') || (card.getAttribute('data-category') === cat);
-            card.classList.toggle('hidden', !match);
-          });
+    // Portfolio Filter
+    const filterBtns = document.querySelectorAll(".filter-btn");
+    const portCards = document.querySelectorAll(".port-card");
+    filterBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const filter = btn.dataset.filter;
+        filterBtns.forEach((b) => b.classList.toggle("active", b === btn));
+        portCards.forEach((card) => {
+          const show = filter === "all" || card.dataset.category === filter;
+          card.classList.toggle("hidden", !show);
         });
       });
+    });
 
-      // Modal detail proyek
-      const modal = document.getElementById('projectModal');
-      const modalClose = document.getElementById('modalClose');
-      const modalCategory = document.getElementById('modalCategory');
-      const modalTitle = document.getElementById('modalTitle');
-      const modalSummary = document.getElementById('modalSummary');
-      const modalPoints = document.getElementById('modalPoints');
-      const modalTags = document.getElementById('modalTags');
-
-      function openModal(key) {
-        const data = PROJECTS[key];
-        if (!data) return;
-
-        modalCategory.textContent = data.category;
-        modalTitle.textContent = data.title;
-        modalSummary.textContent = data.summary;
-
-        modalPoints.innerHTML = '';
-        data.points.forEach(function (pt) {
-          const li = document.createElement('li');
-          li.textContent = pt;
-          modalPoints.appendChild(li);
-        });
-
-        modalTags.innerHTML = '';
-        data.tags.forEach(function (tg) {
-          const span = document.createElement('span');
-          span.className = 'tag';
-          span.textContent = tg;
-          modalTags.appendChild(span);
-        });
-
-        modal.classList.add('open');
-        document.body.style.overflow = 'hidden';
-      }
-
-      function closeModal() {
-        modal.classList.remove('open');
-        document.body.style.overflow = '';
-      }
-
-      document.querySelectorAll('.btn-detail').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          openModal(btn.getAttribute('data-project'));
-        });
-      });
-
-      modalClose.addEventListener('click', closeModal);
-      modal.addEventListener('click', function (e) {
-        if (e.target === modal) closeModal();
-      });
-      document.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape' && modal.classList.contains('open')) closeModal();
-      });
-
-      // Pengiriman formulir kontak ke endpoint doPost Google Apps Script
-      const form = document.getElementById('contactForm');
-      const submitBtn = document.getElementById('submitBtn');
-      const formStatus = document.getElementById('formStatus');
-
-      function showStatus(type, msg) {
-        formStatus.className = 'form-status ' + type;
-        formStatus.textContent = msg;
-      }
-
-      function isEndpointReady(url) {
-        return typeof url === 'string'
-          && url.startsWith('https://script.google.com/macros/s/')
-          && url.endsWith('/exec');
-      }
-
-      form.addEventListener('submit', function (e) {
-        e.preventDefault();
-        formStatus.className = 'form-status';
-        formStatus.textContent = '';
-
-        const payload = {
-          nama: document.getElementById('nama').value.trim(),
-          email: document.getElementById('email').value.trim(),
-          subjek: document.getElementById('subjek').value.trim(),
-          pesan: document.getElementById('pesan').value.trim(),
-          website: document.getElementById('website').value.trim()
-        };
-
-        if (payload.nama.length < 2) {
-          showStatus('error', 'Mohon isi nama lengkap (minimal 2 karakter).');
-          return;
+    // Copy Email Button
+    const copyEmailBtn = document.getElementById("copyEmailBtn");
+    if (copyEmailBtn) {
+      copyEmailBtn.addEventListener("click", async () => {
+        const email = copyEmailBtn.dataset.email;
+        try {
+          await navigator.clipboard.writeText(email);
+        } catch (err) {
+          const tempInput = document.createElement("textarea");
+          tempInput.value = email;
+          tempInput.style.position = "fixed";
+          tempInput.style.opacity = "0";
+          document.body.appendChild(tempInput);
+          tempInput.select();
+          document.execCommand("copy");
+          document.body.removeChild(tempInput);
         }
-        if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(payload.email)) {
-          showStatus('error', 'Mohon masukkan alamat email yang valid.');
-          return;
-        }
-        if (payload.pesan.length < 10) {
-          showStatus('error', 'Mohon tulis pesan minimal 10 karakter.');
-          return;
-        }
-
-        if (!isEndpointReady(GAS_WEB_APP_URL)) {
-          showStatus('error', 'Endpoint belum dikonfigurasi. Isi konstanta GAS_WEB_APP_URL di index.html dengan URL Web App (/exec) dari Google Apps Script Anda.');
-          return;
-        }
-
-        submitBtn.disabled = true;
-        submitBtn.textContent = 'Mengirim pesan...';
-
-        // Content-Type text/plain digunakan agar tidak memicu preflight OPTIONS (CORS) di Apps Script
-        fetch(GAS_WEB_APP_URL, {
-          method: 'POST',
-          redirect: 'follow',
-          headers: {
-            'Content-Type': 'text/plain;charset=utf-8'
-          },
-          body: JSON.stringify(payload)
-        })
-          .then(function (response) {
-            return response.text().then(function (text) {
-              if (!response.ok) {
-                throw new Error('HTTP ' + response.status);
-              }
-              try {
-                return JSON.parse(text);
-              } catch (parseErr) {
-                throw new Error('Respon bukan JSON. Pastikan akses Web App Apps Script diatur ke Anyone dan fungsi doPost sudah di-deploy ulang sebagai New version.');
-              }
-            });
-          })
-          .then(function (res) {
-            submitBtn.disabled = false;
-            submitBtn.textContent = 'Kirim Pesan';
-            if (res && res.success) {
-              showStatus('success', res.message || 'Pesan berhasil terkirim.');
-              form.reset();
-            } else {
-              showStatus('error', (res && res.message) || 'Pesan gagal dikirim.');
-            }
-          })
-          .catch(function (err) {
-            submitBtn.disabled = false;
-            submitBtn.textContent = 'Kirim Pesan';
-            showStatus(
-              'error',
-              err && err.message && err.message.indexOf('Respon bukan JSON') === 0
-                ? err.message
-                : 'Gagal terhubung ke server Apps Script. Periksa URL /exec, koneksi internet, atau pengaturan akses deployment.'
-            );
-          });
+        const originalText = copyEmailBtn.textContent;
+        copyEmailBtn.textContent = "Tersalin!";
+        copyEmailBtn.classList.add("copied");
+        setTimeout(() => {
+          copyEmailBtn.textContent = originalText;
+          copyEmailBtn.classList.remove("copied");
+        }, 2000);
       });
-    })();
+    }
+
+    // Modal Data
+    const portfolioData = {
+      mayora: {
+        category: "Keuangan",
+        title: "Analisis Laporan Keuangan PT Mayora Indah Tbk (2023–2025)",
+        pdf: "./Kelompok2_LaporanKeuanganPTMayoraIndahTbk.pdf",
+        html: `
+          <p><strong>Konteks:</strong> Tugas kelompok (Kelompok 2) mata kuliah Manajemen Keuangan, dosen pembimbing Andri Muharizal Putra, S.E., M.M., Program Studi Manajemen MNC University (2026).</p>
+          <h4>Ringkasan Kinerja &amp; Rasio Keuangan</h4>
+          <div class="modal-table-wrap">
+            <table class="modal-table">
+              <thead>
+                <tr>
+                  <th>Indikator</th>
+                  <th>2023</th>
+                  <th>2024</th>
+                  <th>2025</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>Total Aset</td><td>Rp23,87 T</td><td>Rp29,73 T</td><td>Rp31,38 T</td></tr>
+                <tr><td>Penjualan Bersih</td><td>Rp31,49 T</td><td>Rp36,07 T</td><td>Rp38,68 T</td></tr>
+                <tr><td>Laba Bersih (Tahun Berjalan)</td><td>Rp3,24 T</td><td>Rp3,07 T</td><td>Rp2,91 T</td></tr>
+                <tr><td>Arus Kas Operasi (CFO)</td><td>Rp5,26 T</td><td>-Rp463,36 M</td><td>Rp3,51 T</td></tr>
+                <tr><td>Rasio CFO / Laba Bersih</td><td>1,62x</td><td>-0,15x</td><td>1,21x</td></tr>
+                <tr><td>Arus Kas Bebas (FCF)</td><td>Rp3,61 T</td><td>-Rp1,91 T</td><td>Rp2,69 T</td></tr>
+                <tr><td>Current Ratio / Quick Ratio</td><td>3,67x / 2,79x</td><td>2,65x / 1,78x</td><td>3,38x / 2,42x</td></tr>
+                <tr><td>DER / DAR</td><td>0,56x / 36,00%</td><td>0,74x / 42,50%</td><td>0,71x / 41,50%</td></tr>
+                <tr><td>GPM / NPM / ROE</td><td>26,70% / 10,31% / 21,23%</td><td>23,02% / 8,50% / 17,94%</td><td>21,95% / 7,52% / 15,85%</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h4>Temuan Utama</h4>
+          <ul>
+            <li>Penurunan arus kas operasi pada 2024 bersifat sementara akibat lonjakan persediaan (+81,0% menjadi Rp6,44 T), kenaikan piutang (+Rp1,04 T), uang muka pemasok, dan pajak tunai.</li>
+            <li>Pada 2025, manajemen berhasil memulihkan arus kas operasi ke Rp3,51 T dengan saldo kas akhir mencapai Rp5,85 T.</li>
+            <li>Beban bunga naik hampir dua kali lipat dari Rp302,58 M (2023) menjadi Rp593,10 M (2025), sementara rasio biaya produksi terhadap penjualan meningkat dari 73,30% menjadi 78,05%.</li>
+          </ul>
+          <div class="modal-highlight"><strong>Kesimpulan:</strong> Kesehatan keuangan perusahaan tergolong <strong>SEHAT dan KUAT</strong> (likuiditas sangat aman, solvabilitas terkendali), dengan fokus ke depan pada penekanan biaya bahan baku dan ketertiban penagihan piutang.</div>
+        `
+      },
+      indolakto: {
+        category: "Perubahan & Sosial",
+        title: "Penerapan Perubahan Teknologi dan Organisasi PT Indolakto Cicurug 3",
+        pdf: "./Manajemen%20Perubahan_PT%20Indolakto.pdf",
+        html: `
+          <p><strong>Konteks:</strong> Analisis individu mata kuliah Manajemen Perubahan, dosen pengampu Neng Susi Susilawati Sugiana, MNC University.</p>
+          <h4>Lima Tahap Siklus Perubahan</h4>
+          <div class="modal-table-wrap">
+            <table class="modal-table">
+              <thead>
+                <tr>
+                  <th>Tahap Siklus</th>
+                  <th>Fokus Utama</th>
+                  <th>Implementasi di Cicurug 3</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>1. Pemicu Perubahan</td><td>Tuntutan pasar &amp; efisiensi</td><td>Permintaan minuman siap minum (UHT &amp; botol steril), efisiensi biaya per unit, dan higienitas tinggi.</td></tr>
+                <tr><td>2. Adopsi Teknologi</td><td>Otomasi mesin &amp; logistik</td><td>4 mesin utama susu @ 26.000 kemasan/jam (total 104.000/jam) dan STV (<em>Sorting Transfer Vehicle</em>).</td></tr>
+                <tr><td>3. Struktur Organisasi</td><td>Lean Structure</td><td>Jumlah karyawan ±180 orang, lebih ramping &gt;60% dibanding pabrik Indolakto lain (±500-an orang).</td></tr>
+                <tr><td>4. Peran &amp; Skill SDM</td><td>Padat karya → padat modal</td><td>Peran pekerja bergeser dari tenaga angkut manual menjadi operator pengawas sistem dan teknisi mesin.</td></tr>
+                <tr><td>5. Hasil &amp; Evaluasi</td><td>Peningkatan kinerja</td><td>Kapasitas optimal dengan <em>human error</em> minimal, menjadi <em>benchmark</em> bagi fasilitas produksi lainnya.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="modal-highlight"><strong>Latar Belakang:</strong> Berawal dari PT Australian Indonesian Milk (1967), bergabung menjadi PT Indolakto (2008), diakuisisi Indofood (2009), hingga berdirinya pabrik Cicurug 3 Sukabumi pada 2020.</div>
+        `
+      },
+      kanky: {
+        category: "Strategi",
+        title: "Analisis Strategi Generik dan Pertumbuhan Bisnis Sepatu KANKY",
+        pdf: "./Manajemen%20Strategik_Strategik%20Generik.pdf",
+        html: `
+          <p><strong>Konteks:</strong> Analisis individu mata kuliah Manajemen Strategik, dosen pengampu Dr. Abdul Syukur, M.M., MNC University.</p>
+          <h4>Strategi Generik (Porter; David &amp; David, 2021)</h4>
+          <ul>
+            <li>Kanky (didirikan Alfonsus Ivan Kurniadi, 2019) mengisi celah pasar menengah di antara merek global (&gt;Rp1,5 juta) dan entry-level (&lt;Rp200 ribu).</li>
+            <li>Menerapkan <strong>Tipe 2: Cost Leadership – Best Value</strong>: seri inti (Story Honjo, Kenshin, Aruna) dijual Rp250.000–Rp390.000 dengan pabrik mandiri di Surabaya (30.000–60.000 pasang/bulan, molding sol sendiri) serta distribusi D2C e-commerce.</li>
+            <li>Risiko utama: risiko <em>Stuck in the Middle</em> jika bahan baku karet/polimer naik sementara harga jual ditahan, serta tekanan komisi e-commerce.</li>
+          </ul>
+          <h4>Pemetaan Tangga Risiko Ansoff (1957)</h4>
+          <ul>
+            <li><strong>Market Penetration (Rendah):</strong> Tokopedia, Shopee, TikTok Shop, dan flagship store Bandung (2025).</li>
+            <li><strong>Product Development (Menengah):</strong> Kanky Plus, Kanky NXT (SPD-01), dan Kanky Basket (Official Footwear Partner IBL 2026).</li>
+            <li><strong>Market Development (Menengah Tinggi):</strong> Segmen pekerja kantoran (smart-casual) &amp; pop-up showcase di Paris.</li>
+            <li><strong>Diversification (Tinggi):</strong> Related diversification skala kecil berupa jersey dan aksesori kolaborasi.</li>
+          </ul>
+          <div class="modal-highlight"><strong>Rute Pertumbuhan Terpilih:</strong> <em>Product Development</em> (trading-up ke harga Rp500.000–Rp688.800 melalui Kanky Basket × IBL 2026 &amp; Kanky NXT) untuk meningkatkan margin dan ekuitas merek.</div>
+        `
+      },
+      "scm-forecast": {
+        category: "Rantai Pasok",
+        title: "Peramalan Permintaan: Moving Average (3) vs Exponential Smoothing",
+        pdf: "./Supply%20Chain%20Management.pdf",
+        html: `
+          <p><strong>Konteks:</strong> Tugas individu mata kuliah Manajemen Rantai Pasok, dosen pengampu Ahmad Arwani, S.T., M.M., MNC University.</p>
+          <div class="chart-box">
+            <svg viewBox="0 0 560 150" width="100%" aria-label="Grafik permintaan aktual Januari sampai Agustus">
+              <line x1="40" y1="120" x2="530" y2="120" stroke="#cbd5e1" stroke-width="1"/>
+              <line x1="40" y1="75" x2="530" y2="75" stroke="#e2e8f0" stroke-dasharray="4 4" stroke-width="1"/>
+              <line x1="40" y1="30" x2="530" y2="30" stroke="#e2e8f0" stroke-dasharray="4 4" stroke-width="1"/>
+              <text x="10" y="124" font-size="10" fill="#64748b">100</text>
+              <text x="10" y="79" font-size="10" fill="#64748b">130</text>
+              <text x="10" y="34" font-size="10" fill="#64748b">160</text>
+              <polyline fill="none" stroke="#1b3b73" stroke-width="3" points="65,120 128,90 191,105 254,75 317,82.5 380,52.5 443,60 506,30"/>
+              <circle cx="65" cy="120" r="4" fill="#0ea5e9"/><text x="55" y="140" font-size="10" fill="#475569">Jan</text>
+              <circle cx="128" cy="90" r="4" fill="#0ea5e9"/><text x="118" y="140" font-size="10" fill="#475569">Feb</text>
+              <circle cx="191" cy="105" r="4" fill="#0ea5e9"/><text x="181" y="140" font-size="10" fill="#475569">Mar</text>
+              <circle cx="254" cy="75" r="4" fill="#0ea5e9"/><text x="244" y="140" font-size="10" fill="#475569">Apr</text>
+              <circle cx="317" cy="82.5" r="4" fill="#0ea5e9"/><text x="307" y="140" font-size="10" fill="#475569">Mei</text>
+              <circle cx="380" cy="52.5" r="4" fill="#0ea5e9"/><text x="370" y="140" font-size="10" fill="#475569">Jun</text>
+              <circle cx="443" cy="60" r="4" fill="#0ea5e9"/><text x="433" y="140" font-size="10" fill="#475569">Jul</text>
+              <circle cx="506" cy="30" r="4" fill="#0ea5e9"/><text x="495" y="140" font-size="10" fill="#475569">Agu</text>
+            </svg>
+          </div>
+          <h4>Perbandingan Akurasi MAD (April–Agustus)</h4>
+          <div class="modal-table-wrap">
+            <table class="modal-table">
+              <thead>
+                <tr><th>Metode</th><th>Total Error (Apr–Agu)</th><th>MAD</th><th>Forecast September</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>Moving Average (MA-3)</strong></td><td>78,33</td><td><strong>15,67</strong></td><td><strong>148,33 unit</strong></td></tr>
+                <tr><td>Exponential Smoothing (α = 0,30)</td><td>105,86</td><td>21,17</td><td>—</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="modal-highlight"><strong>Rencana Pembelian September:</strong> Dengan metode terpilih MA-3 (Safety Stock 30, stok 70, on-order 20): <code>148,33 + 30 − 70 − 20 ≈ 89 unit</code>.</div>
+        `
+      },
+      "scm-eoq": {
+        category: "Rantai Pasok",
+        title: "Simulasi Keputusan Pengadaan PT Prima Distribusi: EOQ, SS, ROP & MOQ",
+        pdf: "./Supply%20Chain%20Management-P5.pdf",
+        html: `
+          <p><strong>Konteks:</strong> Tugas individu mata kuliah Manajemen Rantai Pasok, dosen pengampu Ahmad Arwani, S.T., M.M., MNC University.</p>
+          <h4>Parameter Kasus</h4>
+          <ul>
+            <li>Kebutuhan tahunan: 18.000 unit (300 hari kerja, rata-rata 60 unit/hari)</li>
+            <li>Biaya pesan: Rp200.000/order | Biaya simpan: Rp4.000/unit/tahun</li>
+            <li>Lead time: 6 hari | σd: 10 unit/hari | z = 1,645 | MOQ supplier: 1.500 unit</li>
+          </ul>
+          <h4>Hasil Perhitungan &amp; Perbandingan Biaya Relevan</h4>
+          <div class="modal-table-wrap">
+            <table class="modal-table">
+              <thead>
+                <tr><th>Komponen</th><th>Nilai</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>EOQ (Ukuran Pesanan Ekonomis)</td><td><strong>1.342 unit/order</strong> (±14 kali/tahun)</td></tr>
+                <tr><td>Safety Stock (SS)</td><td><strong>41 unit</strong></td></tr>
+                <tr><td>Reorder Point (ROP)</td><td><strong>401 unit</strong></td></tr>
+                <tr><td>Biaya Relevan Tahunan EOQ</td><td><strong>≈ Rp5,37 juta/tahun</strong></td></tr>
+                <tr><td>Biaya Relevan Tahunan MOQ (1.500 unit)</td><td>≈ Rp5,40 juta/tahun</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="modal-highlight"><strong>Rekomendasi:</strong> Pesan <strong>1.342 unit</strong> saat stok mencapai <strong>401 unit</strong> karena menghemat sekitar Rp30.000/tahun dibanding MOQ. Risiko penolakan di bawah batas MOQ (1.500 unit) dimitigasi melalui negosiasi dengan pemasok dan pemantauan stok lebih ketat.</div>
+        `
+      },
+      genz: {
+        category: "Perubahan & Sosial",
+        title: "Dari Depresi Menuju Resistensi Gen-Z",
+        pdf: "./Manajemen%20Perubahan_Resistensi%20Genz.pdf",
+        html: `
+          <p><strong>Konteks:</strong> Esai analisis individu mata kuliah Manajemen Perubahan, dosen pengampu Neng Susi Susilawati Sugiana, MNC University.</p>
+          <h4>Pokok Gagasan</h4>
+          <ul>
+            <li>Survei Jakpat yang dipublikasikan GoodStats mencatat sekitar <strong>60% Gen Z Indonesia</strong> merasa cemas terhadap masa depan, sejalan dengan sorotan Kompas terkait kerentanan kesehatan mental remaja.</li>
+            <li>Kecemasan tersebut tidak hanya bersifat individual, melainkan berakar pada krisis multidimensi: tekanan ekonomi, ketidakpastian karier, pengangguran, biaya pendidikan tinggi, budaya perbandingan di media sosial, hingga stigma negatif sebagai generasi rapuh.</li>
+            <li>Muncul tren positif berupa tumbuhnya <strong>sikap kritis dan gelombang resistensi</strong> anak muda terhadap ketimpangan sosial, ekonomi, dan politik.</li>
+          </ul>
+          <div class="modal-highlight"><strong>Refleksi Akhir:</strong> Kecemasan Gen Z dapat diubah menjadi energi perubahan konstruktif ketika dibarengi pendampingan yang sehat, akses pendidikan berkualitas, lapangan kerja layak, dan keadilan sosial.</div>
+        `
+      }
+    };
+
+    const modal = document.getElementById("portfolioModal");
+    const modalCategory = document.getElementById("modalCategory");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalBody = document.getElementById("modalBody");
+    const modalPdfLink = document.getElementById("modalPdfLink");
+
+    function openModal(key) {
+      const item = portfolioData[key];
+      if (!item) return;
+      modalCategory.textContent = item.category;
+      modalTitle.textContent = item.title;
+      modalBody.innerHTML = item.html;
+      modalPdfLink.href = item.pdf;
+      modal.classList.add("open");
+      modal.setAttribute("aria-hidden", "false");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeModal() {
+      modal.classList.remove("open");
+      modal.setAttribute("aria-hidden", "true");
+      document.body.style.overflow = "";
+    }
+
+    document.querySelectorAll("[data-modal]").forEach((btn) => {
+      btn.addEventListener("click", () => openModal(btn.dataset.modal));
+    });
+    document.getElementById("modalClose").addEventListener("click", closeModal);
+    document.getElementById("modalCloseFooter").addEventListener("click", closeModal);
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) closeModal();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && modal.classList.contains("open")) closeModal();
+    });
   </script>
 </body>
 </html>
